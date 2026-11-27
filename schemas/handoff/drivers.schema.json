@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackbox.local/schemas/handoff/drivers.schema.json",
+  "title": "handoff.drivers",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "drivers"],
+  "properties": {
+    "schema": { "const": "bb.handoff.drivers/v1" },
+    "drivers": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["path", "protocol"],
+        "properties": {
+          "path": { "type": "string" }, "protocol": { "type": "string" },
+          "entry_id": { "type": "string" }, "reason": { "type": "string" }
+        }
+      }
+    }
+  }
+}

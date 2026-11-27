@@ -1,0 +1,22 @@
+openapi: 3.0.3
+info: { title: Golden API, version: v1 }
+paths:
+  /api/orders:
+    post:
+      operationId: createOrder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateOrderRequest' }
+      responses:
+        '201': { description: created }
+        '400': { description: invalid }
+components:
+  schemas:
+    CreateOrderRequest:
+      type: object
+      required: [sku, qty]
+      properties:
+        sku: { type: string, minLength: 1, maxLength: 32 }
+        qty: { type: integer, minimum: 1, maximum: 100 }

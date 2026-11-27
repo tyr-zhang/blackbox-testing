@@ -1,0 +1,14 @@
+type Query {
+  orders(limit: Int): [Order!]!
+  order(id: ID!): Order
+}
+
+type Mutation {
+  createOrder(sku: String!, qty: Int!): Order!
+}
+
+type Order {
+  id: ID!
+  sku: String!
+  qty: Int!
+}

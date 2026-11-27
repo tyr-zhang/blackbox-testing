@@ -1,0 +1,3 @@
+sku:
+  default: SKU-{{run.short_id}}
+  alternate: SKU-ALT-{{run.short_id}}

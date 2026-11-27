@@ -1,0 +1,16 @@
+name: local
+class: local
+allow_auto_start: false
+startup:
+  type: remote
+target:
+  base_url: ${BB_BASE_URL:-http://127.0.0.1:8080}
+  brokers:
+    http-bridge: { base_url: "${BB_BASE_URL:-http://127.0.0.1:8080}" }
+variables:
+  auth.user_token: "${BB_TOKEN_USER}"
+  data.sku: SKU-{{run.short_id}}
+fixtures:
+  seed: []
+concurrency: 4
+mutations: allowed

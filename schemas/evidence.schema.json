@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackbox.local/schemas/evidence.schema.json",
+  "title": "evidence",
+  "anyOf": [
+    { "$ref": "#/$defs/record" },
+    { "type": "array", "items": { "$ref": "#/$defs/record" } }
+  ],
+  "$defs": {
+    "record": {
+      "type": "object", "additionalProperties": false,
+      "required": ["entry_id", "confidence", "evidence"],
+      "properties": {
+        "entry_id": { "type": "string" },
+        "graph_node": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "signals": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "graph": { "type": "number" }, "annotation": { "type": "number" },
+            "contract": { "type": "number" }, "runtime": { "type": "number" }
+          }
+        },
+        "source": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "file": { "type": "string" }, "line": { "type": "integer" },
+            "commit": { "type": "string" }, "repo": { "type": "string" }
+          }
+        },
+        "evidence": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["rule"],
+            "properties": {
+              "rule": { "type": "string" },
+              "at": { "type": "string" },
+              "graph_node": { "type": "string" },
+              "detail": { "type": "string" }
+            }
+          }
+        },
+        "signature": { "type": "string" },
+        "scanned_at": { "type": "string" }
+      }
+    }
+  }
+}

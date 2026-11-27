@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackbox.local/schemas/handoff/entries.schema.json",
+  "title": "handoff.entries",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "repo", "candidates"],
+  "properties": {
+    "schema": { "const": "bb.handoff.entries/v1" },
+    "repo": { "type": "string" },
+    "scan_id": { "type": "string" },
+    "candidates": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["kind", "identity", "confidence", "decision", "entry", "evidence"],
+        "properties": {
+          "kind": { "enum": ["api", "grpc", "graphql", "websocket", "msg", "schedule", "cli"] },
+          "identity": { "type": "string" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "decision": { "enum": ["accept", "review", "reject"] },
+          "reason": { "type": "string" },
+          "entry": { "type": "object" },
+          "evidence": { "type": "array", "items": { "type": "object" } },
+          "contract_refs": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

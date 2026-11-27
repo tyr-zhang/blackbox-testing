@@ -1,0 +1,26 @@
+{
+  "name": "blackbox-test-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Automated black-box test agent plugin: discover ENTRY points, generate portable protocol-level cases, execute and verify them.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "node scripts/selftest.js",
+    "validate:plugin": "node scripts/check-plugin.js",
+    "bb": "node scripts/bb.js"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "better-sqlite3": "^11.10.0",
+    "yaml": "^2.8.1",
+    "ws": "^8.18.3",
+    "@grpc/grpc-js": "^1.13.4",
+    "@grpc/proto-loader": "^0.7.15"
+  }
+}

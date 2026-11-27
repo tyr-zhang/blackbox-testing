@@ -1,0 +1,11 @@
+service: golden
+provider:
+  name: aws
+  runtime: nodejs20.x
+functions:
+  report:
+    handler: src/node/report.handler
+    events:
+      - http:
+          path: /api/reports
+          method: get

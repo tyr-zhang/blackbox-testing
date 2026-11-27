@@ -1,0 +1,23 @@
+{
+  "name": "blackbox-test",
+  "version": "0.1.0",
+  "description": "ENTRY discovery, portable black-box case generation, execution and rewrite verification for Claude Code.",
+  "userConfig": {
+    "codegraph_endpoint": {
+      "type": "string",
+      "title": "Codegraph endpoint",
+      "description": "Optional native codegraph CLI/MCP endpoint; leave empty to use the built-in scanner."
+    },
+    "codegraph_token": {
+      "type": "string",
+      "title": "Codegraph token",
+      "description": "Token for a native codegraph service.",
+      "sensitive": true
+    },
+    "credential_proxy": {
+      "type": "string",
+      "title": "Credential proxy command",
+      "description": "Optional command prefix (e.g. agent-pwd env run) used to inject secrets at runtime."
+    }
+  }
+}

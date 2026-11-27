@@ -1,0 +1,45 @@
+openapi: 3.0.3
+info: { title: Orders API, version: v1 }
+paths:
+  /v1/orders:
+    post:
+      operationId: createOrder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        '201': { description: created, content: { application/json: { schema: { $ref: '#/components/schemas/OrderDTO' } } } }
+        '400': { description: invalid, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+    get:
+      operationId: listOrders
+      responses:
+        '200': { description: ok }
+  /v1/orders/{id}:
+    get:
+      operationId: getOrder
+      responses:
+        '200': { description: ok }
+        '404': { description: missing }
+components:
+  schemas:
+    CreateOrderRequest:
+      type: object
+      required: [sku, qty]
+      properties:
+        sku: { type: string, minLength: 1, maxLength: 64 }
+        qty: { type: integer, minimum: 1, maximum: 999 }
+    OrderDTO:
+      type: object
+      required: [id, sku, qty]
+      properties:
+        id: { type: string }
+        sku: { type: string }
+        qty: { type: integer }
+    ErrorResponse:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string }

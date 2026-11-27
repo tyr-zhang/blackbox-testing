@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackbox.local/schemas/report.schema.json",
+  "title": "report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "env", "status", "summary"],
+  "properties": {
+    "run_id": { "type": "string" },
+    "env": { "type": "string" },
+    "commit": { "type": ["string", "null"] },
+    "started_at": { "type": "string" },
+    "finished_at": { "type": "string" },
+    "status": { "enum": ["pass", "fail", "error", "running"] },
+    "summary": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "total": { "type": "integer" }, "passed": { "type": "integer" },
+        "failed": { "type": "integer" }, "skipped": { "type": "integer" },
+        "quarantined": { "type": "integer" }, "duration_ms": { "type": "integer" }
+      }
+    },
+    "entry_coverage": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "entries": { "type": "integer" }, "covered": { "type": "integer" },
+        "uncovered": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "dimension_coverage": { "type": "object", "additionalProperties": { "type": "number" } },
+    "failures": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "properties": {
+          "case_id": { "type": "string" }, "verdict": { "type": "string" },
+          "triage": { "type": "string" }, "message": { "type": "string" },
+          "evidence": { "type": "object", "additionalProperties": true }
+        }
+      }
+    },
+    "compatibility": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+    "artifacts_dir": { "type": "string" }
+  }
+}

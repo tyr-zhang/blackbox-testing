@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackbox.local/schemas/entry.schema.json",
+  "title": "entry",
+  "anyOf": [
+    { "$ref": "#/$defs/entry" },
+    { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+  ],
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "transport", "identity", "contract_version", "route", "status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^entry:" },
+        "kind": { "enum": ["api", "grpc", "graphql", "websocket", "msg", "schedule", "cli"] },
+        "transport": { "type": "string" },
+        "identity": { "type": "string" },
+        "contract_version": { "type": "string" },
+        "signature": { "type": "string" },
+        "route": { "$ref": "#/$defs/route" },
+        "auth": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "required": { "type": "boolean" },
+            "scheme": { "type": "string" },
+            "scopes": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "contract": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "request": { "$ref": "#/$defs/contractSide" },
+            "response": { "$ref": "#/$defs/contractSide" }
+          }
+        },
+        "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+        "delivery": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "at_least_once": { "type": "boolean" },
+            "idempotency_key": { "type": "string" },
+            "expected_side_effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } }
+          }
+        },
+        "relations": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["to", "type"],
+            "properties": { "to": { "type": "string" }, "type": { "type": "string" } }
+          }
+        },
+        "status": { "enum": ["draft", "review-needed", "active", "deprecated"] },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "unknowns": { "type": "array", "items": { "type": "object" } },
+        "conflicts": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "route": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "method": { "type": "string" }, "path": { "type": "string" },
+        "consumes": { "type": "string" }, "produces": { "type": "string" },
+        "broker": { "type": "string" }, "topic": { "type": "string" },
+        "consumer_group": { "type": "string" }, "key_field": { "type": "string" },
+        "schema": { "type": "string" }, "event_type": { "type": "string" },
+        "operation": { "type": "string" }, "command": { "type": "string" },
+        "schedule": { "type": "string" }, "service": { "type": "string" },
+        "headers": { "type": "object" }
+      }
+    },
+    "contractSide": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string" }, "schema_ref": { "type": "string" },
+        "fields": { "type": "object", "additionalProperties": { "$ref": "#/$defs/field" } },
+        "success": { "type": "array", "items": { "type": ["integer", "string"] } },
+        "errors": { "type": "array", "items": { "type": ["integer", "string"] } }
+      }
+    },
+    "field": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string" },
+        "required": { "type": "boolean" },
+        "constraints": { "type": "array", "items": { "type": "string" } },
+        "enum": { "type": "array", "items": { "type": ["string", "number", "boolean", "null"] } },
+        "unknown": { "type": "boolean" }
+      }
+    },
+    "effect": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string" }, "target": { "type": "string" },
+        "observable_via": { "type": "string" }, "topic": { "type": "string" }
+      }
+    }
+  }
+}

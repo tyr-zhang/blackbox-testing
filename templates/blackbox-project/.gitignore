@@ -1,0 +1,5 @@
+state/
+reports/
+.handoff/
+node_modules/
+*.tmp-*

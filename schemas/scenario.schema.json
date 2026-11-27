@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackbox.local/schemas/scenario.schema.json",
+  "title": "scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "entry_id", "contract_version", "scenarios"],
+  "properties": {
+    "schema": { "const": "bb.handoff.scenarios/v1" },
+    "entry_id": { "type": "string" },
+    "contract_version": { "type": "string" },
+    "dimensions": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "applicable"],
+        "properties": { "name": { "type": "string" }, "applicable": { "type": "boolean" }, "na_reason": { "type": ["string", "null"] } }
+      }
+    },
+    "scenarios": {
+      "type": "array", "minItems": 1, "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["scenario_key", "title", "request", "oracle"],
+        "properties": {
+          "scenario_key": { "type": "string" },
+          "title": { "type": "string" },
+          "priority": { "enum": ["P0", "P1", "P2", "P3"] },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "envs": { "type": "array", "items": { "type": "string" } },
+          "timeout_ms": { "type": "integer", "minimum": 1 },
+          "request": {
+            "type": "object", "additionalProperties": false,
+            "required": ["protocol"],
+            "properties": {
+              "protocol": { "enum": ["http", "grpc", "graphql", "websocket", "message", "observe", "schedule", "cli"] },
+              "method": { "type": "string" }, "path": { "type": "string" },
+              "headers": { "type": "object" }, "body": {}, "query": { "type": "object" },
+              "broker": { "type": "string" }, "topic": { "type": "string" }, "key": { "type": "string" },
+              "operation": { "type": "string" }, "variables": { "type": "object" },
+              "frames": { "type": "array", "items": { "type": "object" } },
+              "service": { "type": "string" }, "rpc": { "type": "string" },
+              "command": { "type": "string" }, "args": { "type": "array", "items": { "type": "string" } },
+              "stdin": { "type": "string" }, "schedule": { "type": "string" },
+              "driver": { "type": "string" }, "timeout_ms": { "type": "integer" },
+              "expect": { "type": "object" }
+            }
+          },
+          "oracle": {
+            "type": "array", "minItems": 1, "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["type"],
+              "properties": {
+                "type": { "enum": ["status", "header", "jsonpath", "schema", "body-contains", "no-effect", "state", "no-publish", "dlq", "exit-code", "stdout", "stderr", "frames", "grpc-code", "graphql-errors"] },
+                "equals": {}, "not_equals": {}, "path": { "type": "string" }, "ref": { "type": "string" },
+                "target": { "type": "string" }, "topic": { "type": "string" }, "query": { "type": "string" },
+                "expect": {}, "contains": { "type": "string" }, "within_ms": { "type": "integer" },
+                "interval_ms": { "type": "integer" }, "absent": { "type": "boolean" },
+                "pattern": { "type": "string" }, "message": { "type": "string" }
+              }
+            }
+          },
+          "fixtures": { "type": "array", "items": { "type": "string" } },
+          "cleanup": { "type": "array", "items": { "type": "object" } },
+          "depends_on": { "type": "array", "items": { "type": "string" } },
+          "origin": {
+            "type": "object", "additionalProperties": false,
+            "properties": { "rule": { "type": "string" }, "note": { "type": "string" } }
+          }
+        }
+      }
+    }
+  }
+}

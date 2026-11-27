@@ -1,0 +1,3 @@
+schema_version: 1
+generated_by: blackbox-test
+note: Cases in this project depend only on public contracts declared in catalog/entries.yaml.

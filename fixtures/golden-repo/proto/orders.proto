@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package orders.v1;
+
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+  rpc GetOrder(GetOrderRequest) returns (CreateOrderResponse);
+}
+
+message CreateOrderRequest {
+  string sku = 1;
+  int32 qty = 2;
+}
+
+message GetOrderRequest {
+  string id = 1;
+}
+
+message CreateOrderResponse {
+  string id = 1;
+}
