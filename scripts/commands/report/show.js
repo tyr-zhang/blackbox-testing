@@ -23,8 +23,8 @@ export const spec = {
     switch (format) {
       case 'json': content = JSON.stringify(report, null, 2); break;
       case 'junit': content = junitXml(report, results); break;
-      case 'md': case 'markdown': content = markdown(report, results); break;
-      case 'html': content = html(report, results); break;
+      case 'md': case 'markdown': content = markdown(report, results, ctx.locale); break;
+      case 'html': content = html(report, results, ctx.locale); break;
       default: fail('E_USAGE', `Unsupported report format: ${format}`);
     }
     if (flags.out) {

@@ -1,6 +1,6 @@
 ---
 name: entry-scout
-description: Discover protocol-level ENTRY candidates from a read-only SUT repository; outputs an entries handoff JSON with evidence.
+description: Discover protocol-level ENTRY candidates from a read-only SUT repository; outputs an entries handoff JSON with evidence. 简体中文：从只读 SUT 仓库发现协议级 ENTRY 候选并输出带证据的 entries handoff JSON，由 /blackbox-test:scan 调用。
 tools: Read, Glob, Grep
 model: claude-opus-5-5
 effort: high
@@ -8,6 +8,8 @@ maxTurns: 16
 ---
 
 # Entry scout
+
+Language: English | [简体中文](../docs/zh-CN/agents/entry-scout.md)
 
 ## Role
 

@@ -1,6 +1,8 @@
 ---
-description: Run read-only compatibility verification of portable cases against the service an environment points at. Use for /blackbox-test:verify.
+description: Run read-only compatibility verification of portable cases against the service an environment points at. Use for /blackbox-test:verify. 简体中文：对环境指向的服务执行可移植 case 的只读兼容性验证，用于 /blackbox-test:verify。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # /blackbox-test:verify
 

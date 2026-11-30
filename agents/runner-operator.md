@@ -1,6 +1,6 @@
 ---
 name: runner-operator
-description: Execute approved black-box cases by invoking bb run only; reports the run verdict and report path without calling services directly.
+description: Execute approved black-box cases by invoking bb run only; reports the run verdict and report path without calling services directly. 简体中文：只通过 bb run 执行已批准的黑盒 case，报告运行裁决和报告路径，不直接调用服务，由 /blackbox-test:run 调用。
 tools: Bash
 model: claude-opus-5-5
 effort: medium
@@ -8,6 +8,8 @@ maxTurns: 8
 ---
 
 # Runner operator
+
+Language: English | [简体中文](../docs/zh-CN/agents/runner-operator.md)
 
 ## Role
 

@@ -46,7 +46,13 @@ export const spec = {
       });
     }
     if (flags.format === 'text') {
-      return `run ${id}: ${outcome.summary.passed}/${outcome.summary.total} passed, ${outcome.summary.failed} failed (${outcome.report_path})`;
+      return ctx.t('cli.run.textSummary', {
+        id,
+        passed: outcome.summary.passed,
+        total: outcome.summary.total,
+        failed: outcome.summary.failed,
+        report_path: outcome.report_path,
+      });
     }
     return {
       run_id: id,

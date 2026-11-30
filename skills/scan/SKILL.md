@@ -1,6 +1,8 @@
 ---
-description: Discover protocol-level ENTRY points from a read-only SUT repository with codegraph backends and evidence. Use for /blackbox-test:scan.
+description: Discover protocol-level ENTRY points from a read-only SUT repository with codegraph backends and evidence. Use for /blackbox-test:scan. 简体中文：借助 codegraph 后端和证据，从只读 SUT 仓库中发现协议级 ENTRY 点，用于 /blackbox-test:scan。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # /blackbox-test:scan
 

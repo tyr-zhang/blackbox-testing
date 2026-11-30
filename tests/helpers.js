@@ -15,7 +15,7 @@ export function tempDir(prefix = 'bb-test-') {
 export function bb(args, { cwd = ROOT, env = {}, expectFail = false } = {}) {
   try {
     const stdout = execFileSync(process.execPath, [BB, ...args], {
-      cwd, env: { ...process.env, ...env }, encoding: 'utf8', timeout: 30000,
+      cwd, env: { ...process.env, BB_LOCALE: process.env.BB_LOCALE ?? 'en', ...env }, encoding: 'utf8', timeout: 30000,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     if (expectFail) throw new Error(`Expected bb to fail: ${args.join(' ')}`);

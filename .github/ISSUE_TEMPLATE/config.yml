@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security issue / 安全问题
+    url: https://github.com/tyr-zhang/blackbox-testing/security/advisories/new
+    about: Report privately; do not open a public issue / 请私下报告，不要公开提交 issue
+  - name: Questions / 提问
+    url: https://github.com/tyr-zhang/blackbox-testing/discussions
+    about: Usage and translation questions / 使用与翻译问题

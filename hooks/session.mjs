@@ -2,6 +2,18 @@
 // SessionStart / UserPromptSubmit hook. Read-only, fails open, never starts services.
 import fs from 'node:fs';
 import path from 'node:path';
+import { setLocale, resolveLocale, t } from '../scripts/lib/i18n/index.js';
+
+function localeFor(event) {
+  let locale;
+  try {
+    locale = resolveLocale({ flag: event?.locale, env: process.env });
+  } catch {
+    locale = resolveLocale({ env: process.env });
+  }
+  setLocale(locale);
+  return locale;
+}
 
 function emit(value) {
   process.stdout.write(`${JSON.stringify(value)}\n`);
@@ -65,26 +77,32 @@ function lastVerdict(project) {
 }
 
 function sessionStart(event) {
+  const locale = localeFor(event);
   const project = findProject(event.cwd ?? process.cwd());
   if (!project) return emit({});
-  const summary = `Blackbox project ${path.basename(project)}: ${countEntries(project)} entries, `
-    + `${activeCases(project)} active cases, last run: ${lastVerdict(project)}.`;
+  const summary = t('hook.session.summary', {
+    project: path.basename(project),
+    entries: countEntries(project),
+    cases: activeCases(project),
+    last: lastVerdict(project),
+  }, locale);
   emit({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: summary } });
 }
 
 const SUGGESTIONS = [
-  [['init', '初始化', '新建测试工程'], '/blackbox-test:init'],
-  [['scan', '入口', '扫描', 'discover'], '/blackbox-test:scan'],
-  [['设计场景', '场景设计', 'design', 'scenario'], '/blackbox-test:design'],
-  [['生成用例', 'gen', 'generate'], '/blackbox-test:gen'],
-  [['用例', 'approve', 'lint', 'cases'], '/blackbox-test:cases'],
-  [['环境', 'env', 'doctor'], '/blackbox-test:env'],
-  [['跑测试', '运行用例', 'run'], '/blackbox-test:run'],
-  [['验证', '重写', 'verify'], '/blackbox-test:verify'],
-  [['报告', '失败', '分诊', 'report', 'triage'], '/blackbox-test:report'],
+  [['init', '初始化', '新建测试工程', 'initialize', 'bootstrap', 'create project'], '/blackbox-test:init'],
+  [['scan', '入口', '扫描', 'discover', 'discovery', 'entry', 'entries'], '/blackbox-test:scan'],
+  [['设计场景', '场景设计', 'design', 'scenario', 'scenarios', 'design scenarios'], '/blackbox-test:design'],
+  [['生成用例', 'gen', 'generate', 'generate cases'], '/blackbox-test:gen'],
+  [['用例', 'approve', 'lint', 'cases', 'case', 'tag', 'validate'], '/blackbox-test:cases'],
+  [['环境', 'env', 'doctor', 'environment'], '/blackbox-test:env'],
+  [['跑测试', '运行用例', 'run', 'execute', 'execute cases', 'test run'], '/blackbox-test:run'],
+  [['验证', '重写', 'verify', 'verification', 'rewrite', 'compatibility'], '/blackbox-test:verify'],
+  [['报告', '失败', '分诊', 'report', 'triage', 'failure', 'failures'], '/blackbox-test:report'],
 ];
 
 function userPromptSubmit(event) {
+  const locale = localeFor(event);
   const prompt = String(event.prompt ?? '').toLowerCase();
   if (!prompt) return emit({});
   const skills = SUGGESTIONS
@@ -95,7 +113,7 @@ function userPromptSubmit(event) {
   emit({
     hookSpecificOutput: {
       hookEventName: 'UserPromptSubmit',
-      additionalContext: `Relevant skills (suggestion only, not executed): ${skills.join(', ')}.`,
+      additionalContext: t('hook.session.suggestions', { skills: `${skills.join(', ')}.` }, locale),
     },
   });
 }

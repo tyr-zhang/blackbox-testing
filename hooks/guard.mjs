@@ -4,6 +4,20 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { setLocale, resolveLocale, t } from '../scripts/lib/i18n/index.js';
+
+let locale = 'en';
+
+function detectLocale(tokens = []) {
+  const fromCommand = flagValue(tokens, ['--locale']);
+  try {
+    locale = resolveLocale({ flag: fromCommand, env: process.env });
+  } catch {
+    locale = resolveLocale({ env: process.env }); // invalid command flag must not block
+  }
+  setLocale(locale);
+  return locale;
+}
 
 const OPERATORS = new Set(['&&', '||', '|', ';', '>', '>>', '>|', '<', '<<', '&']);
 const SECRET_WORD = /(token|password|passwd|secret|api[_-]?key|credential|authorization|cookie)/i;
@@ -199,7 +213,7 @@ function productionViolation(tokens, words) {
   if (words[0] !== 'bb' || !words.slice(1).includes('run')) return null;
   if (flagValue(tokens, ['--env']) !== 'production') return null;
   if (hasFlag(tokens, '--allow-production') && hasFlag(tokens, '--confirm')) return null;
-  return 'production requires explicit --allow-production and --confirm';
+  return t('hook.guard.production', {}, locale);
 }
 
 function secretViolation(tokens) {
@@ -208,11 +222,11 @@ function secretViolation(tokens) {
     const command = list[i].toLowerCase();
     if (command === 'printenv') {
       const rest = list.slice(i + 1);
-      if (!rest.length || rest.some(arg => SECRET_WORD.test(arg))) return 'printenv would expose secret values';
+      if (!rest.length || rest.some(arg => SECRET_WORD.test(arg))) return t('hook.guard.printenv', {}, locale);
     }
     if (['cat', 'head', 'tail', 'less', 'more', 'grep', 'awk', 'sed'].includes(command)) {
       if (list.slice(i + 1).some(arg => SECRET_FILE.test(path.basename(expandHome(arg))))) {
-        return 'reading a .env file would expose secrets';
+        return t('hook.guard.dotenv', {}, locale);
       }
     }
   }
@@ -220,7 +234,7 @@ function secretViolation(tokens) {
     if (tokens[i].value.toLowerCase() === 'env' && tokens[i + 1].op && tokens[i + 1].value === '|'
       && tokens[i + 2].value.toLowerCase() === 'grep'
       && tokens.slice(i + 3).some(t => SECRET_WORD.test(t.value))) {
-      return 'env | grep <secret> would expose secret values';
+      return t('hook.guard.envGrep', {}, locale);
     }
   }
   return null;
@@ -238,7 +252,7 @@ function hostViolation(tokens, project) {
     let host;
     if (authority.startsWith('[')) host = authority.slice(1, authority.indexOf(']'));
     else host = authority.split(':')[0];
-    if (host && !allowed.includes(host)) return `host ${host} is not in config.allowed_hosts`;
+    if (host && !allowed.includes(host)) return t('hook.guard.host', { host }, locale);
   }
   return null;
 }
@@ -249,7 +263,7 @@ function sutWriteViolation(tokens, project, cwd) {
   for (let i = 0; i < tokens.length - 1; i++) {
     if (tokens[i].op && ['>', '>>', '>|'].includes(tokens[i].value) && !tokens[i + 1].op
       && insideAny(tokens[i + 1].value, repos, cwd)) {
-      return 'redirection would write into the SUT repository';
+      return t('hook.guard.sutWrite', {}, locale);
     }
   }
   const list = tokens.filter(t => !t.op);
@@ -263,7 +277,7 @@ function sutWriteViolation(tokens, project, cwd) {
     if (!write) continue;
     for (const token of list.slice(i + 1)) {
       if (token.value.startsWith('-')) continue;
-      if (insideAny(token.value, repos, cwd)) return `command ${command} would write into the SUT repository`;
+      if (insideAny(token.value, repos, cwd)) return t('hook.guard.sutWriteCommand', { command }, locale);
     }
   }
   return null;
@@ -284,6 +298,7 @@ function preToolUse(event) {
   const command = event.tool_input?.command;
   if (typeof command !== 'string' || !command.trim()) return emit({});
   const tokens = tokenize(command);
+  detectLocale(tokens);
   const list = words(tokens);
   // SQL is often passed as one quoted argument (mysql -e "DROP TABLE ...").
   const scanWords = list.flatMap(word => word.split(/\s+/).filter(Boolean));
@@ -296,7 +311,7 @@ function preToolUse(event) {
 
   const destructive = destructiveKind(scanWords);
   if (destructive && !hasSignedToken(tokens, project)) {
-    return deny(`${destructive} requires a current --token issued by bb run`);
+    return deny(t('hook.guard.destructiveNamed', { command: destructive }, locale));
   }
 
   const sutWrite = sutWriteViolation(tokens, project, cwd);
@@ -312,6 +327,7 @@ function preToolUse(event) {
 }
 
 function postToolUse(event) {
+  detectLocale();
   const tool = event.tool_name ?? '';
   if (!/^(Write|Edit)$/.test(tool)) return emit({});
   const file = event.tool_input?.file_path ?? event.tool_input?.path;
@@ -323,7 +339,7 @@ function postToolUse(event) {
   emit({
     hookSpecificOutput: {
       hookEventName: 'PostToolUse',
-      additionalContext: 'Test project file written. Run `bb cases validate` and `bb cases lint --portable` before approving cases.',
+      additionalContext: t('hook.post.context', {}, locale),
     },
   });
 }

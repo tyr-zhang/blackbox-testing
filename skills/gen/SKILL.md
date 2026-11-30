@@ -1,6 +1,8 @@
 ---
-description: Generate portable case YAML from an approved scenario handoff, review the diff, then write. Use for /blackbox-test:gen.
+description: Generate portable case YAML from an approved scenario handoff, review the diff, then write. Use for /blackbox-test:gen. 简体中文：根据已批准的场景 handoff 生成可移植的 case YAML，审阅 diff 后再写入，用于 /blackbox-test:gen。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # /blackbox-test:gen
 

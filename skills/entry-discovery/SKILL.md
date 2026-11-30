@@ -1,6 +1,8 @@
 ---
-description: Knowledge for recognizing protocol ENTRY points (HTTP, gRPC, GraphQL, WebSocket, messages, schedules, CLI) and the evidence standard.
+description: Knowledge for recognizing protocol ENTRY points (HTTP, gRPC, GraphQL, WebSocket, messages, schedules, CLI) and the evidence standard. Use for /blackbox-test:scan. 简体中文：识别协议 ENTRY 点（HTTP、gRPC、GraphQL、WebSocket、消息、定时任务、CLI）及证据标准的知识，用于 /blackbox-test:scan。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # Entry discovery knowledge
 

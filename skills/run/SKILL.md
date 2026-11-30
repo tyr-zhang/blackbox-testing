@@ -1,6 +1,8 @@
 ---
-description: Execute approved black-box cases against a configured environment through bb run. Use for /blackbox-test:run.
+description: Execute approved black-box cases against a configured environment through bb run. Use for /blackbox-test:run. 简体中文：通过 bb run 在配置好的环境中执行已批准的黑盒 case，用于 /blackbox-test:run。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # /blackbox-test:run
 

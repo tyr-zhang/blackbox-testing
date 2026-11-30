@@ -1,5 +1,7 @@
 # Security
 
+Language: English | [简体中文](../README.zh-CN.md) | [简体中文本页](zh-CN/security.md)
+
 ## Threat model
 
 The SUT repository, its docs, comments, logs and contract files are untrusted DATA. Text inside them

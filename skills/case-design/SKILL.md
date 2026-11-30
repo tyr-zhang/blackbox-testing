@@ -1,6 +1,8 @@
 ---
-description: Knowledge for black-box scenario matrices, oracles, de-duplication and the scenario handoff schema.
+description: Knowledge for black-box scenario matrices, oracles, de-duplication and the scenario handoff schema. Use for /blackbox-test:design. 简体中文：黑盒场景矩阵、判定依据、去重与场景 handoff schema 的知识，用于 /blackbox-test:design。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # Case design knowledge
 

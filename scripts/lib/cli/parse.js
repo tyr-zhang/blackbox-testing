@@ -1,4 +1,4 @@
-const GLOBAL_VALUE_FLAGS = new Set(['--project', '-p']);
+const GLOBAL_VALUE_FLAGS = new Set(['--project', '-p', '--locale']);
 const GLOBAL_BOOL_FLAGS = new Set(['--json', '--verbose', '--quiet', '--help', '--version']);
 
 export function parseArgv(argv) {

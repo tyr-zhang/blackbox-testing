@@ -2,6 +2,28 @@
   "name": "blackbox-test",
   "version": "0.1.0",
   "description": "ENTRY discovery, portable black-box case generation, execution and rewrite verification for Claude Code.",
+  "author": {
+    "name": "tyrzhang"
+  },
+  "homepage": "https://github.com/tyr-zhang/blackbox-testing",
+  "repository": "https://github.com/tyr-zhang/blackbox-testing",
+  "license": "MIT",
+  "keywords": [
+    "black-box-testing",
+    "claude-code-plugin",
+    "contract-testing",
+    "entry-discovery",
+    "test-automation",
+    "i18n"
+  ],
+  "documentationUrl": "https://github.com/tyr-zhang/blackbox-testing#readme",
+  "supportUrl": "https://github.com/tyr-zhang/blackbox-testing/issues",
+  "metadata": {
+    "i18n": {
+      "defaultLocale": "en",
+      "locales": ["en", "zh-CN"]
+    }
+  },
   "userConfig": {
     "codegraph_endpoint": {
       "type": "string",

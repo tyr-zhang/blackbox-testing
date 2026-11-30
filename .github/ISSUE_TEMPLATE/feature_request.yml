@@ -1,0 +1,27 @@
+name: Feature request / 功能建议
+description: Suggest a new capability or improvement / 提议新能力或改进
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / 要解决的问题
+      description: What is missing today? / 当前缺少什么？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal / 建议方案
+      description: Which ENTRY type, driver, rule or command should change? / 涉及哪些入口类型、驱动器、规则或命令？
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope / 范围
+      options:
+        - label: Changes case schema or JSON contract / 修改用例 schema 或 JSON 契约
+        - label: Adds or changes translated strings / 新增或修改翻译文案
+        - label: Adds tests / 补充测试

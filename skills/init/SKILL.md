@@ -1,6 +1,8 @@
 ---
-description: Create or attach an independent black-box test project for one service. Use for /blackbox-test:init.
+description: Create or attach an independent black-box test project for one service. Use for /blackbox-test:init. 简体中文：为一个服务创建或接入独立的黑盒测试工程，用于 /blackbox-test:init。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # /blackbox-test:init
 

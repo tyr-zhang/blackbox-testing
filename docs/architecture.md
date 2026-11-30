@@ -1,5 +1,7 @@
 # Architecture
 
+Language: English | [简体中文](../README.zh-CN.md) | [简体中文本页](zh-CN/architecture.md)
+
 Three layers, deliberately separated:
 
 1. **Interaction** — `skills/<name>/SKILL.md` (`/blackbox-test:<name>`) parse intent, state which

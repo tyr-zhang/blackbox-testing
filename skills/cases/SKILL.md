@@ -1,6 +1,8 @@
 ---
-description: Inspect, approve, tag, disable and reindex black-box cases in an independent test project. Use for /blackbox-test:cases.
+description: Inspect, approve, tag, disable and reindex black-box cases in an independent test project. Use for /blackbox-test:cases. 简体中文：在独立测试工程中查看、批准、打标签、停用与重建黑盒 case 索引，用于 /blackbox-test:cases。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # /blackbox-test:cases
 

@@ -1,6 +1,8 @@
 ---
-description: Check environment health and safely start or stop local black-box test environments. Use for /blackbox-test:env.
+description: Check environment health and safely start or stop local black-box test environments. Use for /blackbox-test:env. 简体中文：检查环境健康状态并安全地启动或停止本地黑盒测试环境，用于 /blackbox-test:env。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # /blackbox-test:env
 

@@ -1,6 +1,8 @@
 ---
-description: Knowledge for classifying run failures from saved evidence into infrastructure, case defects, product bug candidates, flaky or needs-human.
+description: Knowledge for classifying run failures from saved evidence into infrastructure, case defects, product bug candidates, flaky or needs-human. Use for /blackbox-test:report --triage. 简体中文：依据已保存证据把运行失败分类为 infrastructure、case_defect、product_bug_candidate、flaky 或 needs-human 的知识，用于 /blackbox-test:report --triage。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # Report triage knowledge
 

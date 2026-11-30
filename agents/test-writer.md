@@ -1,6 +1,6 @@
 ---
 name: test-writer
-description: Prepare protocol-level driver proposals for scenario handoffs, restricted to the independent test project.
+description: Prepare protocol-level driver proposals for scenario handoffs, restricted to the independent test project. 简体中文：为场景 handoff 准备协议级 driver 提案，且仅限在独立测试工程中操作，由 /blackbox-test:gen 调用。
 tools: Read, Glob, Grep, Write, Edit
 model: claude-opus-5-5
 effort: high
@@ -8,6 +8,8 @@ maxTurns: 16
 ---
 
 # Test writer
+
+Language: English | [简体中文](../docs/zh-CN/agents/test-writer.md)
 
 ## Role
 

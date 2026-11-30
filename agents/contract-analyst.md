@@ -1,6 +1,6 @@
 ---
 name: contract-analyst
-description: Extract public contracts, constraints, side effects and observation points for one ENTRY into a contract handoff JSON.
+description: Extract public contracts, constraints, side effects and observation points for one ENTRY into a contract handoff JSON. 简体中文：为一个 ENTRY 提取公开契约、约束、副作用和观察点并写入契约 handoff JSON，由 /blackbox-test:scan 调用。
 tools: Read, Glob, Grep
 model: claude-opus-5-5
 effort: high
@@ -8,6 +8,8 @@ maxTurns: 12
 ---
 
 # Contract analyst
+
+Language: English | [简体中文](../docs/zh-CN/agents/contract-analyst.md)
 
 ## Role
 

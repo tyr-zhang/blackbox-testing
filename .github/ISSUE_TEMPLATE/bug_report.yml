@@ -1,0 +1,44 @@
+name: Bug report / 缺陷报告
+description: Report incorrect behavior or a broken workflow / 报告错误行为或失效流程
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please redact tokens and URLs before pasting logs.
+        感谢反馈。粘贴日志前请脱敏令牌和内部地址。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened / 发生了什么
+      description: Expected vs actual behavior / 预期行为与实际行为
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      description: Include the exact `bb` command and flags / 请给出完整的 `bb` 命令和参数
+      placeholder: bb --project <dir> run --env local --tag p0 --json
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions / 版本
+      placeholder: Node 20.20.0, plugin 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Redacted report excerpt / 脱敏后的报告片段
+      description: `report.json` or `summary.md` excerpt; NEVER include credentials / 只贴报告片段，不要包含凭据
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Locale / 语言
+      options: [en, zh-CN]
+    validations:
+      required: false

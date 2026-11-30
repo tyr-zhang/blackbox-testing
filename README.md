@@ -1,5 +1,11 @@
 # blackbox-test
 
+[![CI](https://github.com/tyr-zhang/blackbox-testing/actions/workflows/ci.yml/badge.svg)](https://github.com/tyr-zhang/blackbox-testing/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node >= 20](https://img.shields.io/badge/Node-%3E%3D20-339933.svg)](https://nodejs.org/)
+
+English | [简体中文](README.zh-CN.md)
+
 A Claude Code plugin that builds **long-lived, implementation-independent black-box tests** for a
 service. It discovers public protocol entries from a read-only SUT repository, designs portable
 scenarios, generates reviewable case YAML, runs them against a configured environment, and verifies
@@ -117,6 +123,23 @@ For the release gate, skip the model entirely: commit the generated cases, then 
 `bb env doctor --env ci && bb run --env ci --tag p0 --format json` in CI. JUnit XML and redacted
 JSON reports are the gate inputs. Never start monitors or rely on interactive approvals in `-p`.
 
+## Languages / 语言
+
+The CLI and documentation support English and Simplified Chinese (`zh-CN`). Choose a locale with a
+flag, an environment variable, or the system locale:
+
+```bash
+bb --locale zh-CN --help
+BB_LOCALE=zh-CN bb --help
+LANG=zh_CN.UTF-8 bb --help
+```
+
+Precedence is `--locale` > `BB_LOCALE` > `LC_ALL` / `LANG` > the test project's `locale` setting >
+`en`. Human-facing CLI output is translated; machine-facing data — JSON keys, enum values, command
+and flag names, schemas, exit codes and case YAML — stays English. See
+[architecture](docs/architecture.md), [CI](docs/ci.md) and [security](docs/security.md), each with a
+Chinese counterpart under `docs/zh-CN/`.
+
 ## Non-goals
 
 - Not a rewrite/migration tool: contract evolution is a human decision outside this plugin.
@@ -124,3 +147,8 @@ JSON reports are the gate inputs. Never start monitors or rely on interactive ap
 - Not a credential manager: values come from the environment or an optional proxy.
 - No automatic repair of product code, contracts, CI policy or production environments.
 - No guaranteed recall without a graph backend; degraded scans are reported explicitly.
+
+## Project links
+
+- [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md) · [中文 README](README.zh-CN.md)

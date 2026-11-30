@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { PLUGIN_ROOT } from '../deps.js';
+import { t, translateMessage } from '../i18n/index.js';
 
 export async function loadCommands(cwd = PLUGIN_ROOT) {
   const root = path.join(cwd, 'scripts', 'commands');
@@ -32,15 +33,16 @@ export function resolveCommand(specs, tokens) {
   return null;
 }
 
-export function helpText(specs) {
-  const lines = ['bb <command> [options]', '', 'Commands:'];
+export function helpText(specs, locale = 'en') {
+  const lines = [t('cli.help.title', {}, locale), '', t('cli.help.commands', {}, locale)];
   const seen = new Set();
   for (const spec of [...specs].sort((a, b) => a.path.join(' ').localeCompare(b.path.join(' ')))) {
     const key = spec.path.join(' ');
     if (seen.has(key)) continue;
     seen.add(key);
-    lines.push(`  ${key.padEnd(24)} ${spec.description ?? ''}`);
+    lines.push(`  ${key.padEnd(24)} ${translateMessage(spec.description ?? '', locale)}`);
   }
-  lines.push('', 'Global options: --project <dir> | -p, --json, --verbose, --quiet, --help, --version');
+  const options = '--project <dir> | -p, --locale <en|zh-CN>, --json, --verbose, --quiet, --help, --version';
+  lines.push('', t('cli.help.global', { options }, locale));
   return lines.join('\n');
 }

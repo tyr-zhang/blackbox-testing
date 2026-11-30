@@ -1,6 +1,8 @@
 ---
-description: Show the latest run report and triage failures with evidence. Use for /blackbox-test:report.
+description: Show the latest run report and triage failures with evidence. Use for /blackbox-test:report. 简体中文：查看最近一次运行报告并依据证据分类失败，用于 /blackbox-test:report。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # /blackbox-test:report
 

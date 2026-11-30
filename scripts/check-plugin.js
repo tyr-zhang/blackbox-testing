@@ -11,6 +11,9 @@ export const PLUGIN_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.u
 const PLUGIN_KEYS = new Set([
   'name', 'version', 'description', 'author', 'homepage', 'repository', 'license',
   'keywords', 'commands', 'agents', 'hooks', 'mcpServers', 'userConfig',
+  'documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl',
+  'metadata', 'network', 'icon', 'displayName', 'defaultEnabled', 'dependencies',
+  'engines', 'experimental', '$schema',
 ]);
 const IGNORED_AGENT_KEYS = ['permissionMode', 'hooks', 'mcpServers', 'initialPrompt'];
 const HOOK_EVENTS = new Set([
@@ -248,6 +251,62 @@ export function checkPlugin(root = PLUGIN_ROOT) {
     }
   }
   add('syntax', syntaxErrors, `${jsFiles.length} JS/MJS files`);
+
+  // Bilingual deliverables
+  const i18nErrors = [];
+  const hasCjk = /[一-鿿]/;
+  const hasLatin = /[A-Za-z]/;
+  const flattenKeys = (object, prefix = '') => Object.entries(object ?? {}).flatMap(([key, value]) => {
+    const full = prefix ? `${prefix}.${key}` : key;
+    return value && typeof value === 'object' && !Array.isArray(value) ? flattenKeys(value, full) : [full];
+  }).sort();
+  const catalogDir = path.join(rootAbs, 'scripts', 'lib', 'i18n', 'locales');
+  const enCatalog = path.join(catalogDir, 'en.json');
+  const zhCatalog = path.join(catalogDir, 'zh-CN.json');
+  if (!fs.existsSync(enCatalog) || !fs.existsSync(zhCatalog)) {
+    i18nErrors.push('missing scripts/lib/i18n/locales/{en,zh-CN}.json');
+  } else {
+    try {
+      const en = readJson(enCatalog);
+      const zh = readJson(zhCatalog);
+      for (const section of ['keys', 'messages']) {
+        if (JSON.stringify(flattenKeys(en[section])) !== JSON.stringify(flattenKeys(zh[section]))) {
+          i18nErrors.push(`i18n ${section} keys differ between en and zh-CN`);
+        }
+      }
+      const enPatterns = (en.patterns ?? []).map(rule => rule.re).sort();
+      const zhPatterns = (zh.patterns ?? []).map(rule => rule.re).sort();
+      if (JSON.stringify(enPatterns) !== JSON.stringify(zhPatterns)) i18nErrors.push('i18n pattern keys differ between en and zh-CN');
+    } catch (err) { i18nErrors.push(`invalid locale catalog: ${err.message}`); }
+  }
+  for (const name of ['README', 'CONTRIBUTING', 'SECURITY', 'CODE_OF_CONDUCT', 'CHANGELOG', 'SUPPORT']) {
+    if (!fs.existsSync(path.join(rootAbs, `${name}.md`))) continue;
+    if (!fs.existsSync(path.join(rootAbs, `${name}.zh-CN.md`))) i18nErrors.push(`missing ${name}.zh-CN.md`);
+  }
+  for (const file of skillFiles) {
+    const rel = path.relative(rootAbs, file);
+    const zh = path.join(path.dirname(file), 'SKILL.zh-CN.md');
+    if (!fs.existsSync(zh)) i18nErrors.push(`${rel}: missing SKILL.zh-CN.md`);
+    try {
+      const data = parseFrontmatter(fs.readFileSync(file, 'utf8'));
+      if (!hasCjk.test(data.description ?? '') || !hasLatin.test(data.description ?? '')) {
+        i18nErrors.push(`${rel}: description must be bilingual`);
+      }
+    } catch { /* frontmatter error already reported by the skills check */ }
+  }
+  for (const file of agentFiles) {
+    const rel = path.relative(rootAbs, file);
+    const name = path.basename(file, '.md');
+    const zh = path.join(rootAbs, 'docs', 'zh-CN', 'agents', `${name}.md`);
+    if (!fs.existsSync(zh)) i18nErrors.push(`${rel}: missing docs/zh-CN/agents/${name}.md`);
+    try {
+      const data = parseFrontmatter(fs.readFileSync(file, 'utf8'));
+      if (!hasCjk.test(data.description ?? '') || !hasLatin.test(data.description ?? '')) {
+        i18nErrors.push(`${rel}: description must be bilingual`);
+      }
+    } catch { /* frontmatter error already reported by the agents check */ }
+  }
+  add('i18n', i18nErrors, 'locale catalogs and bilingual document pairs');
 
   const failed = checks.filter(check => !check.ok);
   return { ok: failed.length === 0, checks, failed };

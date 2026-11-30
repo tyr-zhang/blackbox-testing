@@ -8,43 +8,59 @@ import { loadConfig } from './lib/project/config.js';
 import { outputError } from './lib/cli/output.js';
 import { CliError } from './lib/cli/errors.js';
 import { PLUGIN_ROOT } from './lib/deps.js';
+import { resolveLocale, setLocale, t } from './lib/i18n/index.js';
 
 export async function main(argv = process.argv.slice(2)) {
   const parsed = parseArgv(argv);
   const specs = await loadCommands(PLUGIN_ROOT);
+  const json = Boolean(parsed.global.json);
+
+  let locale;
+  try {
+    locale = resolveLocale({ flag: parsed.global.locale, env: process.env });
+  } catch (err) {
+    return outputError('bb', err, json, 'en');
+  }
+  setLocale(locale);
 
   if (parsed.global.version && !parsed.tokens.length) {
-    process.stdout.write('bb 0.1.0\n');
+    process.stdout.write(`${t('cli.version', {}, locale)}\n`);
     return 0;
   }
   if (parsed.global.help && !parsed.tokens.length) {
-    process.stdout.write(`${helpText(specs)}\n`);
+    process.stdout.write(`${helpText(specs, locale)}\n`);
     return 0;
   }
 
   const found = resolveCommand(specs, parsed.tokens);
   if (!found) {
-    const err = new CliError('E_USAGE', `Unknown command: ${parsed.tokens.join(' ') || '(none)'}`);
-    return outputError('bb', err, Boolean(parsed.global.json));
+    const command = parsed.tokens.join(' ') || '(none)';
+    const err = new CliError('E_USAGE', t('cli.unknownCommand', { command }, locale));
+    return outputError('bb', err, json, locale);
   }
-
-  const ctx = makeContext({
-    global: parsed.global,
-    flags: { ...parsed.flags, ...(found.args.flags ?? {}) },
-    tokens: found.args.tokens,
-    cwd: process.cwd(),
-    command: found.spec.path.join(' '),
-  });
 
   try {
     // init creates the project; all other commands need an existing one.
-    if (found.spec.path[0] !== 'init') ctx.project = resolveProject(parsed.global, ctx.cwd);
-    if (ctx.project) ctx.config = loadConfig(ctx.project);
+    const project = found.spec.path[0] === 'init' ? null : resolveProject(parsed.global, process.cwd());
+    const config = project ? loadConfig(project) : null;
+    locale = resolveLocale({ flag: parsed.global.locale, env: process.env, configLocale: config?.locale });
+    setLocale(locale);
+
+    const ctx = makeContext({
+      global: parsed.global,
+      flags: { ...parsed.flags, ...(found.args.flags ?? {}) },
+      tokens: found.args.tokens,
+      cwd: process.cwd(),
+      command: found.spec.path.join(' '),
+      locale,
+    });
+    ctx.project = project;
+    ctx.config = config;
     const data = await found.spec.run(ctx, found.args);
     ctx.out(data);
     return 0;
   } catch (err) {
-    return outputError(ctx.command, err, ctx.json);
+    return outputError(found.spec.path.join(' '), err, json, locale);
   }
 }
 

@@ -1,6 +1,6 @@
 ---
 name: failure-triager
-description: Classify failures from saved run evidence and write the triage handoff JSON consumed by bb report apply-triage.
+description: Classify failures from saved run evidence and write the triage handoff JSON consumed by bb report apply-triage. 简体中文：依据已保存的运行证据分类失败并写出供 bb report apply-triage 使用的 triage handoff JSON，由 /blackbox-test:report --triage 调用。
 tools: Read, Glob, Grep, Write
 model: claude-opus-5-5
 effort: high
@@ -8,6 +8,8 @@ maxTurns: 12
 ---
 
 # Failure triager
+
+Language: English | [简体中文](../docs/zh-CN/agents/failure-triager.md)
 
 ## Role
 

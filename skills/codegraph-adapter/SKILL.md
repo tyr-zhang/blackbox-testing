@@ -1,6 +1,8 @@
 ---
-description: Knowledge for choosing and using a codegraph backend (auto/builtin/codegraph-cli/graphify-file/lsp), fallbacks and graph queries.
+description: Knowledge for choosing and using a codegraph backend (auto/builtin/codegraph-cli/graphify-file/lsp), fallbacks and graph queries. Use for /blackbox-test:scan. 简体中文：选择和使用 codegraph 后端（auto/builtin/codegraph-cli/graphify-file/lsp）、回退策略与图查询的知识，用于 /blackbox-test:scan。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # Codegraph adapter knowledge
 

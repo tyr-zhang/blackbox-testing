@@ -1,0 +1,572 @@
+{
+  "meta": {
+    "locale": "en",
+    "note": "English source strings are the canonical keys. Machine-facing data is never translated."
+  },
+  "keys": {
+    "cli": {
+      "version": "bb 0.1.0",
+      "unknownCommand": "Unknown command: {command}",
+      "help": {
+        "title": "bb <command> [options]",
+        "commands": "Commands:",
+        "global": "Global options: {options}"
+      },
+      "run": {
+        "textSummary": "run {id}: {passed}/{total} passed, {failed} failed ({report_path})"
+      }
+    },
+    "error": {
+      "unsupportedLocale": "Unsupported locale \"{locale}\". Supported values: {supported}"
+    },
+    "report": {
+      "title": "Black-box test report: {run_id}",
+      "pageTitle": "Black-box report {run_id}",
+      "htmlTitle": "Black-box test report",
+      "environment": "Environment",
+      "status": "Status",
+      "commit": "Commit",
+      "duration": "Duration",
+      "run": "Run",
+      "total": "Total",
+      "passed": "Passed",
+      "failed": "Failed",
+      "skipped": "Skipped",
+      "quarantined": "Quarantined",
+      "entryCoverage": "Entry coverage: {covered}/{entries}",
+      "failures": "Failures",
+      "noFailures": "No failures.",
+      "case": "Case",
+      "entry": "Entry",
+      "verdict": "Verdict",
+      "triage": "Triage",
+      "message": "Message",
+      "cases": "Cases",
+      "n/a": "n/a"
+    },
+    "hook": {
+      "guard": {
+        "production": "production requires explicit --allow-production and --confirm",
+        "destructive": "destructive command requires a current --token issued by bb run",
+        "destructiveNamed": "{command} requires a current --token issued by bb run",
+        "sutWrite": "redirection would write into the SUT repository",
+        "sutWriteCommand": "command {command} would write into the SUT repository",
+        "printenv": "printenv would expose secret values",
+        "dotenv": "reading a .env file would expose secrets",
+        "envGrep": "env | grep <secret> would expose secret values",
+        "secret": "command would expose secret values",
+        "host": "host {host} is not in config.allowed_hosts"
+      },
+      "post": {
+        "context": "Test project file written. Run `bb cases validate` and `bb cases lint --portable` before committing."
+      },
+      "session": {
+        "summary": "Blackbox project {project}: {entries} entries, {cases} active cases, last run: {last}",
+        "suggestions": "Relevant skills (suggestion only, not executed): {skills}"
+      },
+      "journal": {
+        "redacted": "<redacted>"
+      }
+    }
+  },
+  "messages": {
+    "Approve drafted or stale cases into active status.": "Approve drafted or stale cases into active status.",
+    "Deprecate a case while keeping it on disk.": "Deprecate a case while keeping it on disk.",
+    "Report entry and case drift since a git ref.": "Report entry and case drift since a git ref.",
+    "Park a case in quarantined without deleting its history.": "Park a case in quarantined without deleting its history.",
+    "Print the case file path and lock it against regeneration.": "Print the case file path and lock it against regeneration.",
+    "Generate portable case YAML from a scenario handoff.": "Generate portable case YAML from a scenario handoff.",
+    "Alias for bb cases gen.": "Alias for bb cases gen.",
+    "Search case assets for a text fragment.": "Search case assets for a text fragment.",
+    "Check case assets for implementation coupling and contract portability.": "Check case assets for implementation coupling and contract portability.",
+    "List cases from the SQLite index with optional filters.": "List cases from the SQLite index with optional filters.",
+    "Delete deprecated cases older than --older-than <Nd> after confirmation.": "Delete deprecated cases older than --older-than <Nd> after confirmation.",
+    "Rebuild the SQLite case and entry index from YAML assets.": "Rebuild the SQLite case and entry index from YAML assets.",
+    "Show one case asset by id.": "Show one case asset by id.",
+    "Add or remove case tags, e.g. bb cases tag <id> +p0 -smoke.": "Add or remove case tags, e.g. bb cases tag <id> +p0 -smoke.",
+    "Validate case schemas, references, placeholders and fingerprints.": "Validate case schemas, references, placeholders and fingerprints.",
+    "Apply an observed public contract to a catalog entry.": "Apply an observed public contract to a catalog entry.",
+    "List normalized entries from the catalog.": "List normalized entries from the catalog.",
+    "Approve or reject entries by id.": "Approve or reject entries by id.",
+    "Show one catalog entry and its implementation evidence.": "Show one catalog entry and its implementation evidence.",
+    "Validate an environment and check class rules, variables and health (no secrets printed).": "Validate an environment and check class rules, variables and health (no secrets printed).",
+    "Start an environment using its configured startup command (remote = no-op).": "Start an environment using its configured startup command (remote = no-op).",
+    "Stop an environment; destructive stop commands require a current run token.": "Stop an environment; destructive stop commands require a current run token.",
+    "Explain backend selection, skips and confidence distribution.": "Explain backend selection, skips and confidence distribution.",
+    "Build a read-only graph snapshot of a system-under-test repository.": "Build a read-only graph snapshot of a system-under-test repository.",
+    "List graph edges adjacent to a node (read-only).": "List graph edges adjacent to a node (read-only).",
+    "Query graph nodes from the stored snapshot (read-only).": "Query graph nodes from the stored snapshot (read-only).",
+    "Find symbol references in the graph snapshot (read-only).": "Find symbol references in the graph snapshot (read-only).",
+    "Search graph nodes by text (read-only).": "Search graph nodes by text (read-only).",
+    "Read a catalog entry signature or a graph node signature (read-only).": "Read a catalog entry signature or a graph node signature (read-only).",
+    "Create an independent black-box test project from the template.": "Create an independent black-box test project from the template.",
+    "Apply a validated handoff triage to SQLite and report.json (case-only fixes).": "Apply a validated handoff triage to SQLite and report.json (case-only fixes).",
+    "Show or export a stored run report as json, junit, md or html.": "Show or export a stored run report as json, junit, md or html.",
+    "Execute selected black-box cases against an environment and write a report.": "Execute selected black-box cases against an environment and write a report.",
+    "Discover protocol-level entries from a read-only repository.": "Discover protocol-level entries from a read-only repository.",
+    "Read-only compatibility verification of portable cases after a rewrite.": "Read-only compatibility verification of portable cases after a rewrite.",
+    "No test project: pass --project <dir> or set BB_PROJECT": "No test project: pass --project <dir> or set BB_PROJECT",
+    "A case id is required": "A case id is required",
+    "bb cases grep requires search text": "bb cases grep requires search text",
+    "bb cases prune requires --older-than <Nd>": "bb cases prune requires --older-than <Nd>",
+    "bb cases prune requires --yes to confirm deletion": "bb cases prune requires --yes to confirm deletion",
+    "Provide at least one +tag or -tag": "Provide at least one +tag or -tag",
+    "entries apply-contract requires --file <handoff.json>": "entries apply-contract requires --file <handoff.json>",
+    "Contract conflicts require resolution: human-decided:<id>": "Contract conflicts require resolution: human-decided:<id>",
+    "entries show requires an entry id": "entries show requires an entry id",
+    "Destructive env stop requires --token <run token>": "Destructive env stop requires --token <run token>",
+    "graph index requires --repo <dir>": "graph index requires --repo <dir>",
+    "report apply-triage requires --file <handoff.json>": "report apply-triage requires --file <handoff.json>",
+    "report show requires --run <id>": "report show requires --run <id>",
+    "bb cases gen requires --scenarios <handoff.json>": "bb cases gen requires --scenarios <handoff.json>",
+    "Missing --repo <dir>": "Missing --repo <dir>",
+    "No graph snapshot: run bb graph index first": "No graph snapshot: run bb graph index first",
+    "The system-under-test repository and the test project must be separate directories; refusing to write into the repo": "The system-under-test repository and the test project must be separate directories; refusing to write into the repo",
+    "entry requires an identity": "entry requires an identity",
+    "entryId requires identity": "entryId requires identity",
+    "caseId requires entry_id and scenario_key": "caseId requires entry_id and scenario_key",
+    "CLI driver requires request.command": "CLI driver requires request.command",
+    "gRPC service name is required": "gRPC service name is required",
+    "Direct DB observation requires target.observe_db.read_only: true": "Direct DB observation requires target.observe_db.read_only: true",
+    "codegraph output has no nodes/entities array": "codegraph output has no nodes/entities array",
+    "codegraph CLI not found at ~/.local/bin/codegraph": "codegraph CLI not found at ~/.local/bin/codegraph",
+    "native codegraph indexing writes .codegraph/ into the SUT; use --backend codegraph-cli to index a private copy": "native codegraph indexing writes .codegraph/ into the SUT; use --backend codegraph-cli to index a private copy",
+    "no graphify export found in repo": "no graphify export found in repo",
+    "LSP backend unavailable: no language-server client bundled in this plugin": "LSP backend unavailable: no language-server client bundled in this plugin",
+    "Production environments require explicit --allow-production": "Production environments require explicit --allow-production",
+    "Production environments require --confirm with an explicit production risk acknowledgement phrase": "Production environments require --confirm with an explicit production risk acknowledgement phrase",
+    "Production runs require mutations: forbidden (or an explicit config.security.allow_production_mutations policy)": "Production runs require mutations: forbidden (or an explicit config.security.allow_production_mutations policy)",
+    "Production environments cannot be started automatically": "Production environments cannot be started automatically",
+    "credential-proxy requires variables.credential_command": "credential-proxy requires variables.credential_command",
+    "suggested_fix must declare a cases/ path": "suggested_fix must declare a cases/ path",
+    "pass --apply-fixes to apply suggested patches": "pass --apply-fixes to apply suggested patches",
+    "suggested_fix requires_human is not false": "suggested_fix requires_human is not false",
+    "suggested_fix has no object patch": "suggested_fix has no object patch",
+    "case file missing or invalid": "case file missing or invalid",
+    "Test project file written. Run `bb cases validate` and `bb cases lint --portable` before approving cases.": "Test project file written. Run `bb cases validate` and `bb cases lint --portable` before approving cases.",
+    "resolved at run time from data/run context": "resolved at run time from data/run context",
+    "reachable": "reachable"
+  },
+  "patterns": [
+    {
+      "re": "^Unknown command: (.+)$",
+      "zh": "Unknown command: $1"
+    },
+    {
+      "re": "^Unsupported locale \"(.+)\"\\. Supported values: (.+)$",
+      "zh": "Unsupported locale \"$1\". Supported values: $2"
+    },
+    {
+      "re": "^Case not found: (.+)$",
+      "zh": "Case not found: $1"
+    },
+    {
+      "re": "^Invalid case id: (.+)$",
+      "zh": "Invalid case id: $1"
+    },
+    {
+      "re": "^Refusing to overwrite manual or locked case (.+)$",
+      "zh": "Refusing to overwrite manual or locked case $1"
+    },
+    {
+      "re": "^Environment not found: (.+)$",
+      "zh": "Environment not found: $1"
+    },
+    {
+      "re": "^Invalid environment name: (.+)$",
+      "zh": "Invalid environment name: $1"
+    },
+    {
+      "re": "^Environment name in (.+) is \"(.+)\", expected \"(.+)\"$",
+      "zh": "Environment name in $1 is \"$2\", expected \"$3\""
+    },
+    {
+      "re": "^Fixture outside project: (.+)$",
+      "zh": "Fixture outside project: $1"
+    },
+    {
+      "re": "^Missing config.yaml in (.+)$",
+      "zh": "Missing config.yaml in $1"
+    },
+    {
+      "re": "^No config.yaml in (.+)$",
+      "zh": "No config.yaml in $1"
+    },
+    {
+      "re": "^Path outside project: (.+)$",
+      "zh": "Path outside project: $1"
+    },
+    {
+      "re": "^Unknown graph backend: (.+)$",
+      "zh": "Unknown graph backend: $1"
+    },
+    {
+      "re": "^Repository directory not found: (.+)$",
+      "zh": "Repository directory not found: $1"
+    },
+    {
+      "re": "^No graph backend could index (.+)$",
+      "zh": "No graph backend could index $1"
+    },
+    {
+      "re": "^Backend (.+) failed and fallback is disabled: (.+)$",
+      "zh": "Backend $1 failed and fallback is disabled: $2"
+    },
+    {
+      "re": "^host (.+) is not in config.allowed_hosts$",
+      "zh": "host $1 is not in config.allowed_hosts"
+    },
+    {
+      "re": "^Entry not found: (.+)$",
+      "zh": "Entry not found: $1"
+    },
+    {
+      "re": "^Contract handoff not found: (.+)$",
+      "zh": "Contract handoff not found: $1"
+    },
+    {
+      "re": "^Handoff file not found: (.+)$",
+      "zh": "Handoff file not found: $1"
+    },
+    {
+      "re": "^Scenario handoff not found: (.+)$",
+      "zh": "Scenario handoff not found: $1"
+    },
+    {
+      "re": "^Handoff entry (.+) does not match --entry (.+)$",
+      "zh": "Handoff entry $1 does not match --entry $2"
+    },
+    {
+      "re": "^No scenario named (.+)$",
+      "zh": "No scenario named $1"
+    },
+    {
+      "re": "^Invalid scenario handoff JSON: (.+)$",
+      "zh": "Invalid scenario handoff JSON: $1"
+    },
+    {
+      "re": "^--confirm (.+) does not match entry (.+)$",
+      "zh": "--confirm $1 does not match entry $2"
+    },
+    {
+      "re": "^Target already exists and is not empty: (.+)$",
+      "zh": "Target already exists and is not empty: $1"
+    },
+    {
+      "re": "^Report not found for run (.+)$",
+      "zh": "Report not found for run $1"
+    },
+    {
+      "re": "^Run not found: (.+)$",
+      "zh": "Run not found: $1"
+    },
+    {
+      "re": "^Unsupported report format: (.+)$",
+      "zh": "Unsupported report format: $1"
+    },
+    {
+      "re": "^run (.+): (\\d+) case\\(s\\) failed$",
+      "zh": "run $1: $2 case(s) failed"
+    },
+    {
+      "re": "^Review file not found: (.+)$",
+      "zh": "Review file not found: $1"
+    },
+    {
+      "re": "^Portability check failed with (\\d+) violation\\(s\\)$",
+      "zh": "Portability check failed with $1 violation(s)"
+    },
+    {
+      "re": "^Case validation failed with (\\d+) violation\\(s\\)$",
+      "zh": "Case validation failed with $1 violation(s)"
+    },
+    {
+      "re": "^Generated case (.+) is not portable: (.+)$",
+      "zh": "Generated case $1 is not portable: $2"
+    },
+    {
+      "re": "^Illegal status transition (.+) -> (.+) for (.+)$",
+      "zh": "Illegal status transition $1 -> $2 for $3"
+    },
+    {
+      "re": "^Empty case file: (.+)$",
+      "zh": "Empty case file: $1"
+    },
+    {
+      "re": "^Invalid adopted candidate (.+): (.+)$",
+      "zh": "Invalid adopted candidate $1: $2"
+    },
+    {
+      "re": "^CLI command timed out after (\\d+)ms$",
+      "zh": "CLI command timed out after $1ms"
+    },
+    {
+      "re": "^CLI command failed: (.+)$",
+      "zh": "CLI command failed: $1"
+    },
+    {
+      "re": "^gRPC service not found: (.+)$",
+      "zh": "gRPC service not found: $1"
+    },
+    {
+      "re": "^gRPC method not found: (.+)$",
+      "zh": "gRPC method not found: $1"
+    },
+    {
+      "re": "^gRPC (.+) failed: (.+)$",
+      "zh": "gRPC $1 failed: $2"
+    },
+    {
+      "re": "^HTTP request failed: (.+)$",
+      "zh": "HTTP request failed: $1"
+    },
+    {
+      "re": "^No command configured for message action (.+)$",
+      "zh": "No command configured for message action $1"
+    },
+    {
+      "re": "^Message command exited (\\d+): (.+)$",
+      "zh": "Message command exited $1: $2"
+    },
+    {
+      "re": "^Message bridge failed: (.+)$",
+      "zh": "Message bridge failed: $1"
+    },
+    {
+      "re": "^Configured native broker client \"(.+)\" is unavailable: (.+)$",
+      "zh": "Configured native broker client \"$1\" is unavailable: $2"
+    },
+    {
+      "re": "^Credential provider returned no value for (.+)$",
+      "zh": "Credential provider returned no value for $1"
+    },
+    {
+      "re": "^Environment startup failed \\(code (.+)\\)$",
+      "zh": "Environment startup failed (code $1)"
+    },
+    {
+      "re": "^Environment stop failed \\(code (.+)\\)$",
+      "zh": "Environment stop failed (code $1)"
+    },
+    {
+      "re": "^Teardown failed \\(code (.+)\\)$",
+      "zh": "Teardown failed (code $1)"
+    },
+    {
+      "re": "^Schedule command failed \\(code (.+)\\)$",
+      "zh": "Schedule command failed (code $1)"
+    },
+    {
+      "re": "^Auto-fix is limited to cases\\/\\*\\.yaml: (.+)$",
+      "zh": "Auto-fix is limited to cases/*.yaml: $1"
+    },
+    {
+      "re": "^Auto-fix fields outside cases are not allowed: (.+)$",
+      "zh": "Auto-fix fields outside cases are not allowed: $1"
+    },
+    {
+      "re": "^patched case would be invalid: (.+)$",
+      "zh": "patched case would be invalid: $1"
+    },
+    {
+      "re": "^case schema violation: (.+)$",
+      "zh": "case schema violation: $1"
+    },
+    {
+      "re": "^Unknown schema: (.+)$",
+      "zh": "Unknown schema: $1"
+    },
+    {
+      "re": "^([A-Za-z.\\-]+) schema violation: (.+)$",
+      "zh": "$1 schema violation: $2"
+    },
+    {
+      "re": "^Missing drivers manifest: (.+)$",
+      "zh": "Missing drivers manifest: $1"
+    },
+    {
+      "re": "^Invalid drivers manifest (.+): (.+)$",
+      "zh": "Invalid drivers manifest $1: $2"
+    },
+    {
+      "re": "^Dependency \"(.+)\" not found\\. Run npm install in (.+)$",
+      "zh": "Dependency \"$1\" not found. Run npm install in $2"
+    },
+    {
+      "re": "^Unsupported oracle type: (.+)$",
+      "zh": "Unsupported oracle type: $1"
+    },
+    {
+      "re": "^Unknown driver protocol: (.+)$",
+      "zh": "Unknown driver protocol: $1"
+    },
+    {
+      "re": "^observe driver is read-only, got (.+)$",
+      "zh": "observe driver is read-only, got $1"
+    },
+    {
+      "re": "^observe view (.+) is not an configured read-only SELECT query$",
+      "zh": "observe view $1 is not an configured read-only SELECT query"
+    },
+    {
+      "re": "^Read-only observe view failed: (.+)$",
+      "zh": "Read-only observe view failed: $1"
+    },
+    {
+      "re": "^unresolved environment variable (.+) \\(value not printed\\)$",
+      "zh": "unresolved environment variable $1 (value not printed)"
+    },
+    {
+      "re": "^state observation failed: (.+)$",
+      "zh": "state observation failed: $1"
+    },
+    {
+      "re": "^message observation failed: (.+)$",
+      "zh": "message observation failed: $1"
+    },
+    {
+      "re": "^retry (\\d+) after (.+)$",
+      "zh": "retry $1 after $2"
+    },
+    {
+      "re": "^driver cleanup: (.+)$",
+      "zh": "driver cleanup: $1"
+    },
+    {
+      "re": "^artifact capture failed: (.+)$",
+      "zh": "artifact capture failed: $1"
+    },
+    {
+      "re": "^teardown: (.+)$",
+      "zh": "teardown: $1"
+    },
+    {
+      "re": "^fixture seed (.+) returned (\\d+)$",
+      "zh": "fixture seed $1 returned $2"
+    },
+    {
+      "re": "^fixture seed (.+) failed: (.+)$",
+      "zh": "fixture seed $1 failed: $2"
+    },
+    {
+      "re": "^environment healthcheck: (.+)$",
+      "zh": "environment healthcheck: $1"
+    },
+    {
+      "re": "^unreachable: (.+)$",
+      "zh": "unreachable: $1"
+    },
+    {
+      "re": "^unknown environment class (.+)$",
+      "zh": "unknown environment class $1"
+    },
+    {
+      "re": "^(.+) requires a startup command$",
+      "zh": "$1 requires a startup command"
+    },
+    {
+      "re": "^no (.+) start command configured$",
+      "zh": "no $1 start command configured"
+    },
+    {
+      "re": "^cannot read graphify export (.+): (.+)$",
+      "zh": "cannot read graphify export $1: $2"
+    },
+    {
+      "re": "^graphify export (.+) has no nodes$",
+      "zh": "graphify export $1 has no nodes"
+    },
+    {
+      "re": "^codegraph CLI failed: (.+)$",
+      "zh": "codegraph CLI failed: $1"
+    },
+    {
+      "re": "^no (.+) in repo$",
+      "zh": "no $1 in repo"
+    },
+    {
+      "re": "^cannot read (.+): (.+)$",
+      "zh": "cannot read $1: $2"
+    },
+    {
+      "re": "^(.+) is not an object$",
+      "zh": "$1 is not an object"
+    },
+    {
+      "re": "^Driver (.+) is outside the test project$",
+      "zh": "Driver $1 is outside the test project"
+    },
+    {
+      "re": "^Custom driver (.+) must live under drivers\\/$",
+      "zh": "Custom driver $1 must live under drivers/"
+    },
+    {
+      "re": "^Custom driver (.+) does not exist$",
+      "zh": "Custom driver $1 does not exist"
+    },
+    {
+      "re": "^Driver import (.+) is not a node builtin, drivers\\/ file or protocol SDK$",
+      "zh": "Driver import $1 is not a node builtin, drivers/ file or protocol SDK"
+    },
+    {
+      "re": "^Unknown entry_id (.+)$",
+      "zh": "Unknown entry_id $1"
+    },
+    {
+      "re": "^Unknown oracle type (.+)$",
+      "zh": "Unknown oracle type $1"
+    },
+    {
+      "re": "^Implementation field (.+) is not portable$",
+      "zh": "Implementation field $1 is not portable"
+    },
+    {
+      "re": "^Request method (.+) does not match public route (.+)$",
+      "zh": "Request method $1 does not match public route $2"
+    },
+    {
+      "re": "^Request path (.+) does not resolve in catalog\\/entries.yaml$",
+      "zh": "Request path $1 does not resolve in catalog/entries.yaml"
+    },
+    {
+      "re": "^Request topic (.+) does not match public topic (.+)$",
+      "zh": "Request topic $1 does not match public topic $2"
+    },
+    {
+      "re": "^Request field (.+) does not resolve in the entry contract$",
+      "zh": "Request field $1 does not resolve in the entry contract"
+    },
+    {
+      "re": "^Oracle target (.+) is not a public response, state or topic$",
+      "zh": "Oracle target $1 is not a public response, state or topic"
+    },
+    {
+      "re": "^Oracle target (.+) is not publicly observable$",
+      "zh": "Oracle target $1 is not publicly observable"
+    },
+    {
+      "re": "^State query (.+) is not a public read API in the catalog$",
+      "zh": "State query $1 is not a public read API in the catalog"
+    },
+    {
+      "re": "^Oracle topic (.+) is not a public topic in the catalog$",
+      "zh": "Oracle topic $1 is not a public topic in the catalog"
+    },
+    {
+      "re": "^Contract (.+) does not match config or catalog entry contract version$",
+      "zh": "Contract $1 does not match config or catalog entry contract version"
+    },
+    {
+      "re": "^Entry (.+) is not in catalog\\/entries.yaml$",
+      "zh": "Entry $1 is not in catalog/entries.yaml"
+    },
+    {
+      "re": "^status (.+) is not approvable$",
+      "zh": "status $1 is not approvable"
+    },
+    {
+      "re": "^schema violation: (.+)$",
+      "zh": "schema violation: $1"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: case-designer
-description: Design portable black-box scenarios for an ENTRY and write the scenario handoff JSON consumed by bb cases gen.
+description: Design portable black-box scenarios for an ENTRY and write the scenario handoff JSON consumed by bb cases gen. 简体中文：为一个 ENTRY 设计可移植的黑盒场景并写出供 bb cases gen 使用的场景 handoff JSON，由 /blackbox-test:design 调用。
 tools: Read, Glob, Grep, Write
 model: claude-opus-5-5
 effort: high
@@ -8,6 +8,8 @@ maxTurns: 14
 ---
 
 # Case designer
+
+Language: English | [简体中文](../docs/zh-CN/agents/case-designer.md)
 
 ## Role
 

@@ -193,8 +193,8 @@ export async function executeRun(ctx, { envName, env, cases, runId, flags = {}, 
   writeJson(path.join(project, reportRel, 'report.json'), report);
   writeJson(path.join(project, reportRel, 'results.json'), safe(results));
   writeText(path.join(project, reportRel, 'junit.xml'), junitXml(report, safe(results)));
-  writeText(path.join(project, reportRel, 'summary.md'), markdown(report, safe(results)));
-  writeText(path.join(project, reportRel, 'report.html'), html(report, safe(results)));
+  writeText(path.join(project, reportRel, 'summary.md'), markdown(report, safe(results), ctx.locale));
+  writeText(path.join(project, reportRel, 'report.html'), html(report, safe(results), ctx.locale));
 
   const db = openDb(project);
   try {

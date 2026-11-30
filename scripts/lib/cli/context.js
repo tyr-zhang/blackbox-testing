@@ -1,8 +1,9 @@
 import path from 'node:path';
 import { output } from './output.js';
 import { fail } from './errors.js';
+import { t, getLocale } from '../i18n/index.js';
 
-export function makeContext({ global = {}, flags = {}, tokens = [], cwd = process.cwd(), command = '' } = {}) {
+export function makeContext({ global = {}, flags = {}, tokens = [], cwd = process.cwd(), command = '', locale = getLocale() } = {}) {
   const warnings = [];
   const ctx = {
     cwd,
@@ -10,6 +11,8 @@ export function makeContext({ global = {}, flags = {}, tokens = [], cwd = proces
     tokens,
     global,
     command,
+    locale,
+    t(key, params) { return t(key, params, locale); },
     json: Boolean(global.json),
     verbose: Boolean(global.verbose),
     warnings,

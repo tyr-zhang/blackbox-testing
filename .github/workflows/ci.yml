@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Node 20, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - run: npm run validate:plugin
+      - run: npm test
+      - run: npm run test:e2e
+
+  i18n:
+    name: Bilingual smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - name: English help
+        run: node scripts/bb.js --locale en --help | grep 'Commands:'
+      - name: Chinese help
+        run: node scripts/bb.js --locale zh-CN --help | grep '命令：'
+      - name: Locale via environment
+        run: BB_LOCALE=zh-CN node scripts/bb.js --help | grep '全局选项'
+
+  plugin-manifest:
+    name: Plugin manifest (strict, when available)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - name: claude plugin validate --strict
+        run: |
+          if command -v claude >/dev/null 2>&1; then
+            claude plugin validate --strict .
+          else
+            echo "claude CLI not available; scripts/check-plugin.js already ran in the test job."
+          fi

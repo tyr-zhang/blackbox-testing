@@ -1,6 +1,8 @@
 ---
-description: Design portable black-box scenarios for one ENTRY from its catalog contract. Use for /blackbox-test:design.
+description: Design portable black-box scenarios for one ENTRY from its catalog contract. Use for /blackbox-test:design. 简体中文：依据 catalog 契约为一个 ENTRY 设计可移植的黑盒场景，用于 /blackbox-test:design。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # /blackbox-test:design
 

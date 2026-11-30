@@ -1,0 +1,572 @@
+{
+  "meta": {
+    "locale": "zh-CN",
+    "note": "英文原文是消息字典的规范键；机器可读数据不翻译。"
+  },
+  "keys": {
+    "cli": {
+      "version": "bb 0.1.0",
+      "unknownCommand": "未知命令：{command}",
+      "help": {
+        "title": "bb <命令> [选项]",
+        "commands": "命令：",
+        "global": "全局选项：{options}"
+      },
+      "run": {
+        "textSummary": "运行 {id}：{passed}/{total} 通过，{failed} 失败（{report_path}）"
+      }
+    },
+    "error": {
+      "unsupportedLocale": "不支持的语言 \"{locale}\"。可选值：{supported}"
+    },
+    "report": {
+      "title": "黑盒测试报告：{run_id}",
+      "pageTitle": "黑盒测试报告 {run_id}",
+      "htmlTitle": "黑盒测试报告",
+      "environment": "环境",
+      "status": "状态",
+      "commit": "提交",
+      "duration": "耗时",
+      "run": "运行",
+      "total": "总数",
+      "passed": "通过",
+      "failed": "失败",
+      "skipped": "跳过",
+      "quarantined": "隔离",
+      "entryCoverage": "入口覆盖：{covered}/{entries}",
+      "failures": "失败详情",
+      "noFailures": "无失败用例。",
+      "case": "用例",
+      "entry": "入口",
+      "verdict": "结论",
+      "triage": "分诊",
+      "message": "信息",
+      "cases": "用例",
+      "n/a": "无"
+    },
+    "hook": {
+      "guard": {
+        "production": "生产环境需要显式指定 --allow-production 和 --confirm",
+        "destructive": "破坏性命令需要本次运行签发的 --token",
+        "destructiveNamed": "{command} 需要本次运行签发的有效 --token",
+        "sutWrite": "重定向会写入被测仓库",
+        "sutWriteCommand": "命令 {command} 会写入被测仓库",
+        "printenv": "printenv 会暴露凭据值",
+        "dotenv": "读取 .env 文件会暴露凭据",
+        "envGrep": "env | grep <secret> 会暴露凭据值",
+        "secret": "该命令可能暴露凭据值",
+        "host": "主机 {host} 不在 config.allowed_hosts 中"
+      },
+      "post": {
+        "context": "已写入测试工程文件。提交前请运行 `bb cases validate` 和 `bb cases lint --portable`。"
+      },
+      "session": {
+        "summary": "黑盒工程 {project}：{entries} 个入口，{cases} 条 active 用例，最近运行：{last}",
+        "suggestions": "相关技能（仅建议，不会执行）：{skills}"
+      },
+      "journal": {
+        "redacted": "<已脱敏>"
+      }
+    }
+  },
+  "messages": {
+    "Approve drafted or stale cases into active status.": "将草稿或过期用例批准为 active 状态。",
+    "Deprecate a case while keeping it on disk.": "弃用用例但保留其文件。",
+    "Report entry and case drift since a git ref.": "报告自指定 git ref 以来的入口与用例漂移。",
+    "Park a case in quarantined without deleting its history.": "将用例置为 quarantined，不删除其历史记录。",
+    "Print the case file path and lock it against regeneration.": "打印用例文件路径并锁定，防止重新生成。",
+    "Generate portable case YAML from a scenario handoff.": "从场景交接文件生成可移植的用例 YAML。",
+    "Alias for bb cases gen.": "bb cases gen 的别名。",
+    "Search case assets for a text fragment.": "在用例文件中搜索文本片段。",
+    "Check case assets for implementation coupling and contract portability.": "检查用例文件是否存在实现耦合以及契约可移植性问题。",
+    "List cases from the SQLite index with optional filters.": "按可选过滤条件从 SQLite 索引列出用例。",
+    "Delete deprecated cases older than --older-than <Nd> after confirmation.": "确认后删除早于 --older-than <Nd> 的已弃用用例。",
+    "Rebuild the SQLite case and entry index from YAML assets.": "从 YAML 文件重建 SQLite 用例与入口索引。",
+    "Show one case asset by id.": "按 id 显示一个用例文件。",
+    "Add or remove case tags, e.g. bb cases tag <id> +p0 -smoke.": "添加或删除用例标签，例如 bb cases tag <id> +p0 -smoke。",
+    "Validate case schemas, references, placeholders and fingerprints.": "校验收例 schema、引用、占位符与指纹。",
+    "Apply an observed public contract to a catalog entry.": "将观察到的公开契约应用到目录入口。",
+    "List normalized entries from the catalog.": "列出目录中的规范化入口。",
+    "Approve or reject entries by id.": "按 id 批准或拒绝入口。",
+    "Show one catalog entry and its implementation evidence.": "显示一个目录入口及其实现证据。",
+    "Validate an environment and check class rules, variables and health (no secrets printed).": "校验环境并检查类别规则、变量与健康状态（不打印凭据）。",
+    "Start an environment using its configured startup command (remote = no-op).": "使用配置的启动命令启动环境（remote 为空操作）。",
+    "Stop an environment; destructive stop commands require a current run token.": "停止环境；破坏性停止命令需要本次运行的有效 token。",
+    "Explain backend selection, skips and confidence distribution.": "解释后端选择、跳过原因与置信度分布。",
+    "Build a read-only graph snapshot of a system-under-test repository.": "为被测仓库构建只读的图快照。",
+    "List graph edges adjacent to a node (read-only).": "列出与节点相邻的图边（只读）。",
+    "Query graph nodes from the stored snapshot (read-only).": "从已存储的快照查询图节点（只读）。",
+    "Find symbol references in the graph snapshot (read-only).": "在图快照中查找符号引用（只读）。",
+    "Search graph nodes by text (read-only).": "按文本搜索图节点（只读）。",
+    "Read a catalog entry signature or a graph node signature (read-only).": "读取目录入口签名或图节点签名（只读）。",
+    "Create an independent black-box test project from the template.": "从模板创建独立的黑盒测试工程。",
+    "Apply a validated handoff triage to SQLite and report.json (case-only fixes).": "将已校验的交接分诊结果应用到 SQLite 和 report.json（仅限用例修复）。",
+    "Show or export a stored run report as json, junit, md or html.": "以 json、junit、md 或 html 格式显示或导出已存储的运行报告。",
+    "Execute selected black-box cases against an environment and write a report.": "在指定环境执行所选黑盒用例并写入报告。",
+    "Discover protocol-level entries from a read-only repository.": "从只读仓库发现协议级入口。",
+    "Read-only compatibility verification of portable cases after a rewrite.": "重写后对可移植用例进行只读兼容性验证。",
+    "No test project: pass --project <dir> or set BB_PROJECT": "未指定测试工程：请传入 --project <dir> 或设置 BB_PROJECT",
+    "A case id is required": "必须提供用例 id",
+    "bb cases grep requires search text": "bb cases grep 需要提供搜索文本",
+    "bb cases prune requires --older-than <Nd>": "bb cases prune 需要 --older-than <Nd>",
+    "bb cases prune requires --yes to confirm deletion": "bb cases prune 需要 --yes 确认删除",
+    "Provide at least one +tag or -tag": "请至少提供一个 +tag 或 -tag",
+    "entries apply-contract requires --file <handoff.json>": "entries apply-contract 需要 --file <handoff.json>",
+    "Contract conflicts require resolution: human-decided:<id>": "契约冲突需要人工决策：human-decided:<id>",
+    "entries show requires an entry id": "entries show 需要提供入口 id",
+    "Destructive env stop requires --token <run token>": "破坏性环境停止操作需要 --token <run token>",
+    "graph index requires --repo <dir>": "graph index 需要 --repo <dir>",
+    "report apply-triage requires --file <handoff.json>": "report apply-triage 需要 --file <handoff.json>",
+    "report show requires --run <id>": "report show 需要 --run <id>",
+    "bb cases gen requires --scenarios <handoff.json>": "bb cases gen 需要 --scenarios <handoff.json>",
+    "Missing --repo <dir>": "缺少 --repo <dir>",
+    "No graph snapshot: run bb graph index first": "没有图快照：请先运行 bb graph index",
+    "The system-under-test repository and the test project must be separate directories; refusing to write into the repo": "被测仓库与测试工程必须是不同的目录；拒绝写入该仓库",
+    "entry requires an identity": "entry 需要提供 identity",
+    "entryId requires identity": "entryId 需要提供 identity",
+    "caseId requires entry_id and scenario_key": "caseId 需要提供 entry_id 和 scenario_key",
+    "CLI driver requires request.command": "CLI 驱动需要 request.command",
+    "gRPC service name is required": "必须提供 gRPC 服务名称",
+    "Direct DB observation requires target.observe_db.read_only: true": "直接数据库观察需要 target.observe_db.read_only: true",
+    "codegraph output has no nodes/entities array": "codegraph 输出中没有 nodes/entities 数组",
+    "codegraph CLI not found at ~/.local/bin/codegraph": "在 ~/.local/bin/codegraph 未找到 codegraph CLI",
+    "native codegraph indexing writes .codegraph/ into the SUT; use --backend codegraph-cli to index a private copy": "原生 codegraph 索引会在被测仓库写入 .codegraph/；请使用 --backend codegraph-cli 索引私有副本",
+    "no graphify export found in repo": "仓库中没有找到 graphify 导出文件",
+    "LSP backend unavailable: no language-server client bundled in this plugin": "LSP 后端不可用：此插件未捆绑语言服务器客户端",
+    "Production environments require explicit --allow-production": "生产环境需要显式指定 --allow-production",
+    "Production environments require --confirm with an explicit production risk acknowledgement phrase": "生产环境需要 --confirm 并附带明确的风险确认短语",
+    "Production runs require mutations: forbidden (or an explicit config.security.allow_production_mutations policy)": "生产运行要求 mutations 不能为 forbidden（或显式配置 config.security.allow_production_mutations 策略）",
+    "Production environments cannot be started automatically": "生产环境不能自动启动",
+    "credential-proxy requires variables.credential_command": "credential-proxy 需要 variables.credential_command",
+    "suggested_fix must declare a cases/ path": "suggested_fix 必须声明 cases/ 路径",
+    "pass --apply-fixes to apply suggested patches": "请传入 --apply-fixes 以应用建议的补丁",
+    "suggested_fix requires_human is not false": "suggested_fix 的 requires_human 不为 false",
+    "suggested_fix has no object patch": "suggested_fix 没有对象补丁",
+    "case file missing or invalid": "用例文件缺失或无效",
+    "Test project file written. Run `bb cases validate` and `bb cases lint --portable` before approving cases.": "已写入测试工程文件。批准用例前请运行 `bb cases validate` 和 `bb cases lint --portable`。",
+    "resolved at run time from data/run context": "在运行时从 data/run 上下文解析",
+    "reachable": "可达"
+  },
+  "patterns": [
+    {
+      "re": "^Unknown command: (.+)$",
+      "zh": "未知命令：$1"
+    },
+    {
+      "re": "^Unsupported locale \"(.+)\"\\. Supported values: (.+)$",
+      "zh": "不支持的语言 \"$1\"。可选值：$2"
+    },
+    {
+      "re": "^Case not found: (.+)$",
+      "zh": "未找到用例：$1"
+    },
+    {
+      "re": "^Invalid case id: (.+)$",
+      "zh": "无效的用例 id：$1"
+    },
+    {
+      "re": "^Refusing to overwrite manual or locked case (.+)$",
+      "zh": "拒绝覆盖手动创建或已锁定的用例 $1"
+    },
+    {
+      "re": "^Environment not found: (.+)$",
+      "zh": "未找到环境：$1"
+    },
+    {
+      "re": "^Invalid environment name: (.+)$",
+      "zh": "无效的环境名称：$1"
+    },
+    {
+      "re": "^Environment name in (.+) is \"(.+)\", expected \"(.+)\"$",
+      "zh": "环境文件 $1 中的名称为 \"$2\"，期望 \"$3\""
+    },
+    {
+      "re": "^Fixture outside project: (.+)$",
+      "zh": "fixture 位于工程目录之外：$1"
+    },
+    {
+      "re": "^Missing config.yaml in (.+)$",
+      "zh": "未找到 config.yaml：$1"
+    },
+    {
+      "re": "^No config.yaml in (.+)$",
+      "zh": "$1 中没有 config.yaml"
+    },
+    {
+      "re": "^Path outside project: (.+)$",
+      "zh": "路径位于工程目录之外：$1"
+    },
+    {
+      "re": "^Unknown graph backend: (.+)$",
+      "zh": "未知的图后端：$1"
+    },
+    {
+      "re": "^Repository directory not found: (.+)$",
+      "zh": "未找到仓库目录：$1"
+    },
+    {
+      "re": "^No graph backend could index (.+)$",
+      "zh": "没有可用的图后端能为 $1 建立索引"
+    },
+    {
+      "re": "^Backend (.+) failed and fallback is disabled: (.+)$",
+      "zh": "后端 $1 失败且已禁用回退：$2"
+    },
+    {
+      "re": "^host (.+) is not in config.allowed_hosts$",
+      "zh": "主机 $1 不在 config.allowed_hosts 中"
+    },
+    {
+      "re": "^Entry not found: (.+)$",
+      "zh": "未找到入口：$1"
+    },
+    {
+      "re": "^Contract handoff not found: (.+)$",
+      "zh": "未找到契约交接文件：$1"
+    },
+    {
+      "re": "^Handoff file not found: (.+)$",
+      "zh": "未找到交接文件：$1"
+    },
+    {
+      "re": "^Scenario handoff not found: (.+)$",
+      "zh": "未找到场景交接文件：$1"
+    },
+    {
+      "re": "^Handoff entry (.+) does not match --entry (.+)$",
+      "zh": "交接文件中的入口 $1 与 --entry $2 不匹配"
+    },
+    {
+      "re": "^No scenario named (.+)$",
+      "zh": "未找到名为 $1 的场景"
+    },
+    {
+      "re": "^Invalid scenario handoff JSON: (.+)$",
+      "zh": "场景交接 JSON 无效：$1"
+    },
+    {
+      "re": "^--confirm (.+) does not match entry (.+)$",
+      "zh": "--confirm $1 与入口 $2 不匹配"
+    },
+    {
+      "re": "^Target already exists and is not empty: (.+)$",
+      "zh": "目标已存在且非空：$1"
+    },
+    {
+      "re": "^Report not found for run (.+)$",
+      "zh": "未找到运行 $1 的报告"
+    },
+    {
+      "re": "^Run not found: (.+)$",
+      "zh": "未找到运行：$1"
+    },
+    {
+      "re": "^Unsupported report format: (.+)$",
+      "zh": "不支持的报告格式：$1"
+    },
+    {
+      "re": "^run (.+): (\\d+) case\\(s\\) failed$",
+      "zh": "运行 $1：$2 条用例失败"
+    },
+    {
+      "re": "^Review file not found: (.+)$",
+      "zh": "未找到评审文件：$1"
+    },
+    {
+      "re": "^Portability check failed with (\\d+) violation\\(s\\)$",
+      "zh": "可移植性检查失败，共 $1 项违规"
+    },
+    {
+      "re": "^Case validation failed with (\\d+) violation\\(s\\)$",
+      "zh": "用例校验失败，共 $1 项违规"
+    },
+    {
+      "re": "^Generated case (.+) is not portable: (.+)$",
+      "zh": "生成的用例 $1 不可移植：$2"
+    },
+    {
+      "re": "^Illegal status transition (.+) -> (.+) for (.+)$",
+      "zh": "用例 $3 的状态从 $1 转换为 $2 不合法"
+    },
+    {
+      "re": "^Empty case file: (.+)$",
+      "zh": "用例文件为空：$1"
+    },
+    {
+      "re": "^Invalid adopted candidate (.+): (.+)$",
+      "zh": "采纳的候选入口 $1 无效：$2"
+    },
+    {
+      "re": "^CLI command timed out after (\\d+)ms$",
+      "zh": "CLI 命令在 $1ms 后超时"
+    },
+    {
+      "re": "^CLI command failed: (.+)$",
+      "zh": "CLI 命令失败：$1"
+    },
+    {
+      "re": "^gRPC service not found: (.+)$",
+      "zh": "未找到 gRPC 服务：$1"
+    },
+    {
+      "re": "^gRPC method not found: (.+)$",
+      "zh": "未找到 gRPC 方法：$1"
+    },
+    {
+      "re": "^gRPC (.+) failed: (.+)$",
+      "zh": "gRPC $1 失败：$2"
+    },
+    {
+      "re": "^HTTP request failed: (.+)$",
+      "zh": "HTTP 请求失败：$1"
+    },
+    {
+      "re": "^No command configured for message action (.+)$",
+      "zh": "未为消息动作 $1 配置命令"
+    },
+    {
+      "re": "^Message command exited (\\d+): (.+)$",
+      "zh": "消息命令退出码 $1：$2"
+    },
+    {
+      "re": "^Message bridge failed: (.+)$",
+      "zh": "消息桥接失败：$1"
+    },
+    {
+      "re": "^Configured native broker client \"(.+)\" is unavailable: (.+)$",
+      "zh": "配置的原生消息客户端 \"$1\" 不可用：$2"
+    },
+    {
+      "re": "^Credential provider returned no value for (.+)$",
+      "zh": "凭据提供程序未返回 $1 的值"
+    },
+    {
+      "re": "^Environment startup failed \\(code (.+)\\)$",
+      "zh": "环境启动失败（退出码 $1）"
+    },
+    {
+      "re": "^Environment stop failed \\(code (.+)\\)$",
+      "zh": "环境停止失败（退出码 $1）"
+    },
+    {
+      "re": "^Teardown failed \\(code (.+)\\)$",
+      "zh": "清理失败（退出码 $1）"
+    },
+    {
+      "re": "^Schedule command failed \\(code (.+)\\)$",
+      "zh": "调度命令失败（退出码 $1）"
+    },
+    {
+      "re": "^Auto-fix is limited to cases\\/\\*\\.yaml: (.+)$",
+      "zh": "自动修复仅限 cases/*.yaml：$1"
+    },
+    {
+      "re": "^Auto-fix fields outside cases are not allowed: (.+)$",
+      "zh": "不允许修改 cases/ 之外的字段：$1"
+    },
+    {
+      "re": "^patched case would be invalid: (.+)$",
+      "zh": "修补后的用例无效：$1"
+    },
+    {
+      "re": "^case schema violation: (.+)$",
+      "zh": "用例 schema 校验失败：$1"
+    },
+    {
+      "re": "^Unknown schema: (.+)$",
+      "zh": "未知的 schema：$1"
+    },
+    {
+      "re": "^([A-Za-z.\\-]+) schema violation: (.+)$",
+      "zh": "$1 schema 校验失败：$2"
+    },
+    {
+      "re": "^Missing drivers manifest: (.+)$",
+      "zh": "缺少 drivers 清单：$1"
+    },
+    {
+      "re": "^Invalid drivers manifest (.+): (.+)$",
+      "zh": "drivers 清单 $1 无效：$2"
+    },
+    {
+      "re": "^Dependency \"(.+)\" not found\\. Run npm install in (.+)$",
+      "zh": "未找到依赖 \"$1\"。请在 $2 中运行 npm install"
+    },
+    {
+      "re": "^Unsupported oracle type: (.+)$",
+      "zh": "不支持的 oracle 类型：$1"
+    },
+    {
+      "re": "^Unknown driver protocol: (.+)$",
+      "zh": "未知的驱动协议：$1"
+    },
+    {
+      "re": "^observe driver is read-only, got (.+)$",
+      "zh": "observe 驱动只读，收到 $1"
+    },
+    {
+      "re": "^observe view (.+) is not an configured read-only SELECT query$",
+      "zh": "observe 视图 $1 不是配置好的只读 SELECT 查询"
+    },
+    {
+      "re": "^Read-only observe view failed: (.+)$",
+      "zh": "只读 observe 视图失败：$1"
+    },
+    {
+      "re": "^unresolved environment variable (.+) \\(value not printed\\)$",
+      "zh": "未解析的环境变量 $1（值未打印）"
+    },
+    {
+      "re": "^state observation failed: (.+)$",
+      "zh": "状态观察失败：$1"
+    },
+    {
+      "re": "^message observation failed: (.+)$",
+      "zh": "消息观察失败：$1"
+    },
+    {
+      "re": "^retry (\\d+) after (.+)$",
+      "zh": "第 $1 次重试：$2"
+    },
+    {
+      "re": "^driver cleanup: (.+)$",
+      "zh": "驱动清理失败：$1"
+    },
+    {
+      "re": "^artifact capture failed: (.+)$",
+      "zh": "失败证据采集：$1"
+    },
+    {
+      "re": "^teardown: (.+)$",
+      "zh": "清理：$1"
+    },
+    {
+      "re": "^fixture seed (.+) returned (\\d+)$",
+      "zh": "fixture 填充 $1 返回 $2"
+    },
+    {
+      "re": "^fixture seed (.+) failed: (.+)$",
+      "zh": "fixture 填充 $1 失败：$2"
+    },
+    {
+      "re": "^environment healthcheck: (.+)$",
+      "zh": "环境健康检查：$1"
+    },
+    {
+      "re": "^unreachable: (.+)$",
+      "zh": "不可达：$1"
+    },
+    {
+      "re": "^unknown environment class (.+)$",
+      "zh": "未知的环境类别 $1"
+    },
+    {
+      "re": "^(.+) requires a startup command$",
+      "zh": "$1 需要启动命令"
+    },
+    {
+      "re": "^no (.+) start command configured$",
+      "zh": "未配置 $1 启动命令"
+    },
+    {
+      "re": "^cannot read graphify export (.+): (.+)$",
+      "zh": "无法读取 graphify 导出文件 $1：$2"
+    },
+    {
+      "re": "^graphify export (.+) has no nodes$",
+      "zh": "graphify 导出文件 $1 中没有节点"
+    },
+    {
+      "re": "^codegraph CLI failed: (.+)$",
+      "zh": "codegraph CLI 失败：$1"
+    },
+    {
+      "re": "^no (.+) in repo$",
+      "zh": "仓库中没有 $1"
+    },
+    {
+      "re": "^cannot read (.+): (.+)$",
+      "zh": "无法读取 $1：$2"
+    },
+    {
+      "re": "^(.+) is not an object$",
+      "zh": "$1 不是对象"
+    },
+    {
+      "re": "^Driver (.+) is outside the test project$",
+      "zh": "驱动 $1 位于测试工程之外"
+    },
+    {
+      "re": "^Custom driver (.+) must live under drivers\\/$",
+      "zh": "自定义驱动 $1 必须位于 drivers/ 下"
+    },
+    {
+      "re": "^Custom driver (.+) does not exist$",
+      "zh": "自定义驱动 $1 不存在"
+    },
+    {
+      "re": "^Driver import (.+) is not a node builtin, drivers\\/ file or protocol SDK$",
+      "zh": "驱动导入 $1 不是 Node 内置模块、drivers/ 文件或协议 SDK"
+    },
+    {
+      "re": "^Unknown entry_id (.+)$",
+      "zh": "未知的 entry_id：$1"
+    },
+    {
+      "re": "^Unknown oracle type (.+)$",
+      "zh": "未知的 oracle 类型：$1"
+    },
+    {
+      "re": "^Implementation field (.+) is not portable$",
+      "zh": "实现字段 $1 不可移植"
+    },
+    {
+      "re": "^Request method (.+) does not match public route (.+)$",
+      "zh": "请求方法 $1 与公开路由 $2 不匹配"
+    },
+    {
+      "re": "^Request path (.+) does not resolve in catalog\\/entries.yaml$",
+      "zh": "请求路径 $1 无法在 catalog/entries.yaml 中解析"
+    },
+    {
+      "re": "^Request topic (.+) does not match public topic (.+)$",
+      "zh": "请求主题 $1 与公开主题 $2 不匹配"
+    },
+    {
+      "re": "^Request field (.+) does not resolve in the entry contract$",
+      "zh": "请求字段 $1 无法在入口契约中解析"
+    },
+    {
+      "re": "^Oracle target (.+) is not a public response, state or topic$",
+      "zh": "Oracle 目标 $1 不是公开的响应、状态或主题"
+    },
+    {
+      "re": "^Oracle target (.+) is not publicly observable$",
+      "zh": "Oracle 目标 $1 不可公开观察"
+    },
+    {
+      "re": "^State query (.+) is not a public read API in the catalog$",
+      "zh": "状态查询 $1 不是目录中的公开只读 API"
+    },
+    {
+      "re": "^Oracle topic (.+) is not a public topic in the catalog$",
+      "zh": "Oracle 主题 $1 不是目录中的公开主题"
+    },
+    {
+      "re": "^Contract (.+) does not match config or catalog entry contract version$",
+      "zh": "契约 $1 与配置或目录入口的契约版本不匹配"
+    },
+    {
+      "re": "^Entry (.+) is not in catalog\\/entries.yaml$",
+      "zh": "入口 $1 不在 catalog/entries.yaml 中"
+    },
+    {
+      "re": "^status (.+) is not approvable$",
+      "zh": "状态 $1 不可批准"
+    },
+    {
+      "re": "^schema violation: (.+)$",
+      "zh": "schema 校验失败：$1"
+    }
+  ]
+}

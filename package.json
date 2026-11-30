@@ -5,6 +5,22 @@
   "type": "module",
   "description": "Automated black-box test agent plugin: discover ENTRY points, generate portable protocol-level cases, execute and verify them.",
   "license": "MIT",
+  "author": "tyrzhang",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tyr-zhang/blackbox-testing.git"
+  },
+  "homepage": "https://github.com/tyr-zhang/blackbox-testing#readme",
+  "bugs": {
+    "url": "https://github.com/tyr-zhang/blackbox-testing/issues"
+  },
+  "keywords": [
+    "black-box-testing",
+    "claude-code-plugin",
+    "contract-testing",
+    "entry-discovery",
+    "i18n"
+  ],
   "engines": {
     "node": ">=20"
   },

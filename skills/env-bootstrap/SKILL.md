@@ -1,6 +1,8 @@
 ---
-description: Knowledge for test environment templates, health checks, preflight gates and short-lived run tokens.
+description: Knowledge for test environment templates, health checks, preflight gates and short-lived run tokens. Use for /blackbox-test:env. 简体中文：测试环境模板、健康检查、预检关卡与短期运行令牌的知识，用于 /blackbox-test:env。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # Environment bootstrap knowledge
 

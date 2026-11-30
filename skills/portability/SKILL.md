@@ -1,6 +1,8 @@
 ---
-description: Knowledge for the portability contract, lint judgment and read-only verification of rewritten services.
+description: Knowledge for the portability contract, lint judgment and read-only verification of rewritten services. Use for /blackbox-test:gen, /blackbox-test:cases and /blackbox-test:verify. 简体中文：可移植性契约、lint 判定与重写服务的只读验证知识，用于 /blackbox-test:gen、/blackbox-test:cases 和 /blackbox-test:verify。
 ---
+
+Language: English | [简体中文](SKILL.zh-CN.md)
 
 # Portability knowledge
 

@@ -4,6 +4,18 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { setLocale, resolveLocale, t } from '../scripts/lib/i18n/index.js';
+
+function localeFor(event) {
+  let locale;
+  try {
+    locale = resolveLocale({ flag: event?.locale, env: process.env });
+  } catch {
+    locale = resolveLocale({ env: process.env });
+  }
+  setLocale(locale);
+  return locale;
+}
 
 function emit(value) {
   process.stdout.write(`${JSON.stringify(value)}\n`);
@@ -25,15 +37,17 @@ function findProject(cwd) {
   }
 }
 
-function sanitize(text) {
+function sanitize(text, locale) {
+  const redacted = t('hook.journal.redacted', {}, locale);
   return String(text ?? '')
     .replace(/\s+/g, ' ')
-    .replace(/(token|password|passwd|secret|api[_-]?key|authorization)\s*[:=]\s*\S+/gi, '$1=<redacted>')
+    .replace(/(token|password|passwd|secret|api[_-]?key|authorization)\s*[:=]\s*\S+/gi, (_, name) => `${name}=${redacted}`)
     .trim()
     .slice(0, 200);
 }
 
 function journal(event) {
+  const locale = localeFor(event);
   const project = findProject(event.cwd ?? process.cwd());
   if (!project) return emit({});
   const session = String(event.session_id ?? 'none');
@@ -41,7 +55,7 @@ function journal(event) {
     ts: new Date().toISOString(),
     event: event.hook_event_name,
     session: crypto.createHash('sha256').update(session).digest('hex').slice(0, 12),
-    summary: sanitize(event.last_assistant_message ?? event.prompt ?? event.message ?? ''),
+    summary: sanitize(event.last_assistant_message ?? event.prompt ?? event.message ?? '', locale),
   };
   const dir = path.join(project, 'state');
   fs.mkdirSync(dir, { recursive: true });

@@ -1,9 +1,13 @@
 // Self-contained static HTML report: no external CSS, JS or fonts.
+import { t, getLocale, normalizeLocale } from '../i18n/index.js';
+
 const escapeHtml = value => String(value ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-export function html(report, results = []) {
+export function html(report, results = [], locale = getLocale()) {
+  const lang = normalizeLocale(locale) ?? 'en';
+  const label = key => escapeHtml(t(key, {}, locale));
   const s = report.summary ?? {};
   const failures = report.failures ?? [];
   const rows = results.map(r => `
@@ -17,11 +21,11 @@ export function html(report, results = []) {
   const failureRows = failures.map(f => `
         <tr><td>${escapeHtml(f.case_id)}</td><td>${escapeHtml(f.verdict)}</td><td>${escapeHtml(f.triage ?? 'needs-human')}</td><td>${escapeHtml(f.message ?? '')}</td></tr>`).join('');
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Black-box report ${escapeHtml(report.run_id)}</title>
+<title>${escapeHtml(t('report.pageTitle', { run_id: report.run_id }, locale))}</title>
 <style>
   :root { color-scheme: light dark; font-family: system-ui, -apple-system, sans-serif; }
   body { margin: 2rem auto; max-width: 68rem; padding: 0 1rem; line-height: 1.5; }
@@ -36,17 +40,17 @@ export function html(report, results = []) {
 </style>
 </head>
 <body>
-  <h1>Black-box test report</h1>
-  <p class="meta">Run <code>${escapeHtml(report.run_id)}</code> · env <strong>${escapeHtml(report.env)}</strong> · status <strong>${escapeHtml(report.status)}</strong> · commit ${escapeHtml(report.commit ?? 'n/a')}</p>
+  <h1>${label('report.htmlTitle')}</h1>
+  <p class="meta">${label('report.run')} <code>${escapeHtml(report.run_id)}</code> · ${label('report.environment')} <strong>${escapeHtml(report.env)}</strong> · ${label('report.status')} <strong>${escapeHtml(report.status)}</strong> · ${label('report.commit')} ${escapeHtml(report.commit ?? t('report.n/a', {}, locale))}</p>
   <ul class="stats">
-    <li>Total: ${s.total ?? 0}</li><li>Passed: ${s.passed ?? 0}</li><li>Failed: ${s.failed ?? 0}</li>
-    <li>Skipped: ${s.skipped ?? 0}</li><li>Duration: ${s.duration_ms ?? 0} ms</li>
+    <li>${label('report.total')}: ${s.total ?? 0}</li><li>${label('report.passed')}: ${s.passed ?? 0}</li><li>${label('report.failed')}: ${s.failed ?? 0}</li>
+    <li>${label('report.skipped')}: ${s.skipped ?? 0}</li><li>${label('report.duration')}: ${s.duration_ms ?? 0} ms</li>
   </ul>
-  <h2>Cases</h2>
-  <table><thead><tr><th>Case</th><th>Entry</th><th>Verdict</th><th>Duration</th><th>Message</th></tr></thead><tbody>${rows}
+  <h2>${label('report.cases')}</h2>
+  <table><thead><tr><th>${label('report.case')}</th><th>${label('report.entry')}</th><th>${label('report.verdict')}</th><th>${label('report.duration')}</th><th>${label('report.message')}</th></tr></thead><tbody>${rows}
   </tbody></table>
-  <h2>Failures</h2>
-  <table><thead><tr><th>Case</th><th>Verdict</th><th>Triage</th><th>Message</th></tr></thead><tbody>${failureRows}
+  <h2>${label('report.failures')}</h2>
+  <table><thead><tr><th>${label('report.case')}</th><th>${label('report.verdict')}</th><th>${label('report.triage')}</th><th>${label('report.message')}</th></tr></thead><tbody>${failureRows}
   </tbody></table>
 </body>
 </html>

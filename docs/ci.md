@@ -1,5 +1,7 @@
 # CI and headless usage
 
+Language: English | [简体中文](../README.zh-CN.md) | [简体中文本页](zh-CN/ci.md)
+
 ## Two-stage pipeline
 
 1. **PR / authoring** (model in the loop): `claude -p` with a narrow allowlist proposes scenarios,
